@@ -46,32 +46,61 @@ Do not include any text, letters, numbers, logos, signage, watermarks, or user-i
 
 ## 0. 표지 — 강연대에서 강의하는 교수자 (넓은 화면)
 
-**준비:** 이미 만든 빈 강의실 이미지를 `work/s0_empty_ref.png`로 저장해 두고, 생성할 때 첨부한다. 강의실 모습을 그대로 유지한 채 사람만 더하는 **편집 방식**이다.
+**준비:**
+- **16:9:** 2차 결과(`work/s0_scene_try2.png`)의 강의실·교수자·구도는 확정이다. 이 이미지를 첨부하고 **16:9 학생 구성 수정** 프롬프트로 학생만 바꾼다. 처음부터 다시 만들 때는 첨부 없이 **16:9** 프롬프트를 쓴다. 1차 결과(`work/s0_scene_try1.png`)는 첨부하지 않는다. 첨부하면 전자칠판 속 슬라이드 글자가 따라 나올 수 있다.
+- **9:16:** 확정한 16:9 이미지(`work/s0_scene_raw.png`)를 첨부한다.
+
+**2차 결과에서 고칠 점:**
+- 학생이 거의 모두 동아시아인이다. 4번 장면은 같은 강의실, 같은 수업의 "다양한 유학생"이므로 0번도 유학생이 섞여 보여야 한다. → 한국 학생이 다수이고 유학생이 약 3분의 1이 되도록 적었다.
+- 긴 생머리에 베이지 니트를 입은 학생이 여러 명 반복된다. → 학생마다 머리 모양과 옷을 다르게 적었다.
+
+**1차 결과에서 고친 점:**
+- 전자칠판에 슬라이드와 글자가 들어갔다. → 화면이 "켜져 있지만 아무것도 없는 흰 면"이라고 구체적으로 적었다.
+- 왼쪽 뒷줄 창가에 깨진 흰 물체가 생겼다. → 먼 뒷줄은 학생을 적게 앉히고, 사람·노트북·의자가 온전한 모양이어야 한다고 적었다.
+- 아래쪽에 앞줄 학생과 의자가 이미 있어서 앞줄 레이어(z-near)와 겹친다. → 아래 20%에는 빈 책상만 두도록 했다.
 
 **나중에 얹을 것:**
 - Gemini 레이어: 맨 앞줄 좌석 등받이와 학생들의 뒷모습
 - HTML: 큰 CLASSAUTO 제목
 
-### 16:9 (첨부 이미지 편집)
+### 16:9
 ```
-Edit the attached image. Keep the lecture auditorium exactly as it is: the same camera angle, curved light-wood desk tiers, navy seats, light-wood acoustic slat walls, linear LED ceiling lights, glass window wall on the left, the lectern with its gooseneck microphone, and the large blank, softly glowing interactive display.
+Full-frame edge-to-edge 16:9 photograph of a bright, modern American-style university lecture auditorium with about 300 seats, taken from the upper back rows looking down toward the stage during a lecture.
 
-Add a Korean professor in his 40s wearing a navy blazer standing at the lectern, speaking into the gooseneck microphone and gesturing naturally toward the display, mid-lecture. Fill the curved tiers with university students seen from behind and slightly to the side, seated with open laptops, attentive, in natural varied postures.
+The room has curved, stepped tiers of light ash-wood desk counters with navy upholstered seats, light-wood vertical acoustic slat walls, long linear LED light strips set into a white ceiling, and a floor-to-ceiling glass window wall on the left with soft daylight and trees outside.
 
-Remove the large plain desk surface across the very bottom of the frame and continue the tiered seating down to the bottom edge, keeping the bottom 20% of the frame visually simple, because a foreground row of seat backs will be added there later. Keep the ceiling area in the upper part of the frame calm and open, because a giant title will be placed there.
+On the stage, a Korean professor in his mid-40s wearing a navy blazer stands at a light-wood lectern with a slim gooseneck microphone, speaking into it and gesturing naturally toward a huge wall-mounted interactive display on the right side of the stage. The display is switched on but completely empty: one plain, evenly glowing white surface with no slide, chart, diagram, or writing of any kind.
+
+University students seen from behind and slightly to the side fill the middle tiers, seated with open laptops whose screens are blank and softly glowing, attentive, in natural varied postures. This is an international class at a Korean university: most students are Korean, but about one third are international students from many backgrounds, with a natural range of skin tones and hair colors and textures visible even from behind, mixed naturally through the room. Every student has a distinct hairstyle and outfit. The far back-left rows near the windows are only lightly occupied, and every student, laptop, and seat is clearly and completely formed.
+
+Composition: keep the ceiling in the upper 35% of the frame calm, bright, and open, because a giant title will be placed there. Keep the bottom 20% of the frame simple and free of people: show only the empty light-wood desk counter of the nearest tier, with no students, laptops, or seat backs, because a foreground row of seat backs and students will be added there later.
 
 Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display and laptop screens are blank and softly glowing.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display and all laptop screens are blank and softly glowing.
+```
+
+### 16:9 학생 구성 수정 (2차 결과 편집)
+```
+Edit the attached image. Keep everything except the students exactly as it is: the same camera angle and framing, the lecture hall, ceiling, windows, the professor and lectern, the blank white display, the empty desk counter along the bottom edge, the lighting, and the colors.
+
+Change only the students. This is an international class at a Korean university: most students are still Korean, but about one third are international students from many backgrounds, so a natural range of skin tones and hair colors and textures is visible even from behind. Include a few students with blond, red, or light-brown hair, several students with deep brown skin and curly or braided hair, and one student wearing a hijab, mixed naturally through the room rather than grouped together.
+
+Give every student a distinct look so that no two neighboring students look alike: varied hair lengths and styles such as short cuts, ponytails, buns, curls, and straight hair, and varied tops in navy, gray, white, olive, denim, and muted colors.
+
+Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display and all laptop screens stay blank and softly glowing.
 ```
 
 ### 9:16
 ```
-Use the attached image as the exact same lecture auditorium, in a vertical frame looking down the center aisle stairs toward the stage. A Korean professor in his 40s wearing a navy blazer stands at the lectern, speaking into the gooseneck microphone and gesturing toward the large blank, softly glowing interactive display in the upper third. Students seen from behind fill the curved light-wood desk tiers on both sides with open laptops.
+Use the attached image as the exact same lecture auditorium during the same lecture, with the same professor, now photographed as a vertical 9:16 frame from the top of the center aisle stairs, looking down toward the stage.
 
-Composition: keep a calm, open area in the middle of the frame for a large title, and keep the bottom 25% plain and uncluttered.
+The professor stands at the lectern on the stage in the middle of the frame, speaking into the slim gooseneck microphone and gesturing toward the huge interactive display beside him. The display is switched on but completely empty: one plain, evenly glowing white surface with no slide, chart, diagram, or writing of any kind. Students seen from behind, the same mix of Korean and international students as in the attached image, fill the curved light-wood desk tiers on both sides of the aisle with open laptops.
 
-Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display is blank and softly glowing.
+Composition: keep the white ceiling with its linear LED strips in the upper 35% of the frame calm, bright, and open, because a large title will be placed there. Keep the bottom 15% simple and free of people, showing only empty aisle stairs and the ends of the nearest desk counters, because a foreground element will be added there later.
+
+Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display and all laptop screens are blank and softly glowing.
 ```
 
 ---
@@ -144,7 +173,7 @@ Do not include any text, letters, numbers, logos, signage, watermarks, or user-i
 
 ### 16:9
 ```
-Use the attached reference image as the exact same modern lecture auditorium, during the same class, photographed closer to the stage from a student's seat in the lower tiers, so the professor and the display appear larger than in the reference. A Korean professor in his 40s wearing a navy blazer stands at the lectern on the stage, speaking into the slim gooseneck microphone and gesturing toward the huge interactive digital display behind him, which is blank and softly glowing. Students are seen from behind with open laptops on the desk counters.
+Use the attached reference image as the exact same modern lecture auditorium, during the same class, photographed closer to the stage from a student's seat in the lower tiers, so the professor and the display appear larger than in the reference. A Korean professor in his 40s wearing a navy blazer stands at the lectern on the stage, speaking into the slim gooseneck microphone and gesturing toward the huge interactive digital display behind him, which is blank and softly glowing. Students, the same mix of Korean and international students as in the reference, are seen from behind with open laptops on the desk counters.
 
 Composition: keep the display clearly visible and unobstructed, and keep the lower part of the display and the space just below it clear, because lecture slides and live subtitles will be overlaid there. Keep the bottom 20% of the frame plain, because a row of student shoulders will be added there later.
 
@@ -154,7 +183,7 @@ Do not include any text, letters, numbers, logos, signage, watermarks, or user-i
 
 ### 9:16
 ```
-Use the attached reference image as the exact same modern lecture auditorium, now full of students during a daytime class, in a vertical frame. A Korean professor in his 40s wearing a navy blazer stands at the lectern, speaking into the slim gooseneck microphone, in front of the huge blank, softly glowing interactive digital display in the upper half. Students are seen from behind with laptops in the lower third.
+Use the attached reference image as the exact same modern lecture auditorium, now full of students during a daytime class, in a vertical frame. A Korean professor in his 40s wearing a navy blazer stands at the lectern, speaking into the slim gooseneck microphone, in front of the huge blank, softly glowing interactive digital display in the upper half. Students, the same mix of Korean and international students as in the reference, are seen from behind with laptops in the lower third.
 
 Composition: keep a calm, clear band across the middle of the frame for subtitles.
 
