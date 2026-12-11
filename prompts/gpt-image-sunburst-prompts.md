@@ -107,55 +107,83 @@ Do not include any text, letters, numbers, logos, signage, watermarks, or user-i
 
 ## 1. PRE — 밤의 연구실: 강의 만들기
 
+**준비:**
+- **16:9:** 0번 확정 이미지(`work/s0_scene_raw.png`)를 첨부한다. 밤 장면이라 빛까지 맞추면 어색하므로, 사진 질감과 색감만 따르고 강의실·낮 햇빛은 따라 하지 않게 했다.
+- **9:16:** 1번 16:9 결과(`work/s1_scene_raw.png`)를 첨부한다.
+
+**0번에서 배운 점을 반영한 것:**
+- 노트북 화면을 "켜져 있지만 아무것도 없는 면"으로 구체적으로 적었다.
+- 책등에 가짜 글자가 생기지 않도록 제목 없는 책등으로 적었다.
+- 나중에 노트북 화면에 HTML로 슬라이드를 얹을 수 있도록, 화면이 카메라 쪽을 향하게 했다.
+- 나중에 얹을 물건(슬라이드 묶음·머그컵·책장)이 배경에 미리 생기지 않도록 그 자리를 비우게 했다.
+
 **나중에 얹을 것:**
 - Gemini 레이어: 인쇄한 슬라이드 묶음과 머그컵, 책장 옆면
-- HTML: PPT → AI 스크립트 → 음성 → 아바타 영상 흐름
+- HTML: 노트북 화면 속 슬라이드, PPT → AI 스크립트 → 음성 → 아바타 영상 흐름
 
 ### 16:9
 ```
-A photograph of a cozy university professor's office at night. An open laptop with a blank, softly glowing screen sits on a light wood desk on the right side of the frame, lit by a warm desk lamp. Bookshelves fade into soft shadow behind it, and a dark window shows faint distant city lights.
+Use the attached reference image only for its photographic style, film grain, and color palette. Do not copy its room, people, or daylight.
 
-Composition: keep the left half of the frame a calm, dark, uncluttered wall for text. Keep the bottom-right corner and the right edge simple, because a stack of printed slides and a bookshelf edge will be added there later. No people.
+Full-frame edge-to-edge 16:9 photograph of a cozy university professor's office at night. An open laptop sits on a light ash-wood desk on the right side of the frame, lit by a warm desk lamp, angled toward the camera so its screen is clearly visible. The laptop is switched on but its screen is completely empty: one plain, evenly glowing pale surface with no slide, window, icon, or writing of any kind. Bookshelves with plain book spines fade into soft shadow behind the desk, and a dark window shows the faint lights of the campus at night.
+
+Composition: keep the left half of the frame a calm, dark, uncluttered wall, because text will be placed there. Keep the bottom-right corner and the right edge simple and empty, with no papers, mugs, or shelves there, because a stack of printed slides, a mug, and a bookshelf edge will be added there later. No people.
 
 Style: Contemporary 35mm documentary photograph with soft warm lamplight, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the laptop screen is blank and softly glowing.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; book spines have no titles, and the laptop screen is blank and softly glowing.
 ```
 
 ### 9:16
 ```
-A vertical photograph of a cozy university professor's office at night. An open laptop with a blank, softly glowing screen sits on a light wood desk in the lower half of the frame, lit by a warm desk lamp, with bookshelves in soft shadow.
+Use the attached image as the exact same professor's office at the same moment, now in a vertical 9:16 frame.
 
-Composition: keep the upper 40% of the frame a calm, dark, uncluttered wall for text. No people.
+The open laptop on the light ash-wood desk, lit by the warm desk lamp, sits in the lower half of the frame, angled toward the camera so its screen is clearly visible. The laptop is switched on but its screen is completely empty: one plain, evenly glowing pale surface with no slide, window, icon, or writing of any kind. Bookshelves with plain book spines stand in soft shadow.
+
+Composition: keep the upper 40% of the frame a calm, dark, uncluttered wall, because text will be placed there. Keep the bottom 15% simple and empty, because a stack of printed slides and a mug will be added there later. No people.
 
 Style: Contemporary 35mm documentary photograph with soft warm lamplight, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the laptop screen is blank and softly glowing.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; book spines have no titles, and the laptop screen is blank and softly glowing.
 ```
 
 ---
 
 ## 2. PRE — 기숙사 창가: 예습
 
+**준비:**
+- **16:9:** 0번 확정 이미지(`work/s0_scene_raw.png`)를 첨부한다. 저녁 장면이라 사진 질감과 색감만 따르게 했다.
+- **9:16:** 2번 16:9 결과(`work/s2_scene_raw.png`)를 첨부한다.
+
+**0·1번에서 배운 점을 반영한 것:**
+- 태블릿 화면을 "켜져 있지만 아무것도 없는 면"으로 구체적으로 적었다.
+- 나중에 태블릿 화면에 강의 영상을 HTML로 얹을 수 있도록, 학생 어깨 너머로 화면이 보이게 했다.
+- 기숙사 벽에 글자가 든 포스터가 생기기 쉬워서, 글자 자리 벽에는 포스터·선반·장식을 두지 않게 했다.
+- 노트와 이어폰 레이어를 얹을 자리가 있도록, 책상이 화면 아래쪽을 가로지르고 왼쪽 아래는 비어 있게 했다.
+
 **나중에 얹을 것:**
 - Gemini 레이어: 노트와 이어폰, 창틀과 커튼
-- HTML: 진도율, 집중도 확인, 형성평가 퀴즈, AI 답변
+- HTML: 태블릿 화면 속 강의 영상, 진도율, 집중도 확인, 형성평가 퀴즈, AI 답변
 
 ### 16:9
 ```
-A photograph of a Korean university student in a cozy dormitory room in the evening. The student sits at a small desk by a window in the right third of the frame, watching a lecture on a tablet with a blank, softly glowing screen, with a relaxed, focused expression. Warm string lights glow in the room and the sky outside is deep blue dusk.
+Use the attached reference image only for its photographic style, film grain, and color palette. Do not copy its room, people, or daylight.
 
-Composition: keep the left half of the frame a calm, softly lit wall for text. Keep the lower-left corner plain, and keep the right edge simple because a window frame and curtain will be added there later.
+Full-frame edge-to-edge 16:9 photograph of a cozy university dormitory room in the evening. A Korean university student sits at a light ash-wood desk by a window in the right third of the frame, seen in a three-quarter view from behind and slightly to the side, with a relaxed, focused profile. A tablet stands on a small stand on the desk, its screen facing the student and clearly visible to the camera over the student's shoulder. The tablet is switched on, but its screen is completely empty: one plain, evenly glowing pale surface with no video, window, icon, or writing of any kind. Warm string lights glow softly in the room, and the sky outside the window is deep blue dusk.
 
-Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Composition: keep the left half of the frame a calm, softly lit plain wall with no posters, shelves, or decorations, because text will be placed there. The desk surface runs along the bottom of the frame; keep its lower-left part empty, because a notebook and earphones will be added there later. Keep the very right edge simple, with no curtain or window frame there, because a window frame and curtain will be added there later.
+
+Style: Contemporary 35mm documentary photograph with soft warm evening light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
 Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the tablet screen is blank and softly glowing.
 ```
 
 ### 9:16
 ```
-A vertical photograph of a Korean university student in a cozy dormitory room in the evening, seated at a small desk by a window in the lower half of the frame, watching a lecture on a tablet with a blank, softly glowing screen. Warm string lights, deep blue dusk outside.
+Use the attached image as the exact same dormitory room, with the same student at the same moment, now in a vertical 9:16 frame.
 
-Composition: keep the upper 40% of the frame a calm, softly lit wall for text.
+The student sits at the light ash-wood desk by the window in the lower half of the frame, seen in a three-quarter view from behind and slightly to the side, with the tablet on its small stand clearly visible over the student's shoulder. The tablet is switched on, but its screen is completely empty: one plain, evenly glowing pale surface with no video, window, icon, or writing of any kind. Warm string lights glow softly, and the sky outside is deep blue dusk.
 
-Style: Contemporary 35mm documentary photograph with soft natural light, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Composition: keep the upper 40% of the frame a calm, softly lit plain wall with no posters, shelves, or decorations, because text will be placed there. Keep the bottom 15% an empty desk surface, because a notebook and earphones will be added there later.
+
+Style: Contemporary 35mm documentary photograph with soft warm evening light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
 Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the tablet screen is blank and softly glowing.
 ```
 
@@ -165,90 +193,130 @@ Do not include any text, letters, numbers, logos, signage, watermarks, or user-i
 
 **0번과의 관계:** 0번은 강의실 전체를 넓게 보여주고, 3번은 학생 자리에서 교수자와 전자칠판에 더 가까이 다가간 장면이다.
 
-**준비:** 0번 이미지를 참고 이미지로 첨부한다.
+**준비:**
+- **16:9:** 0번 확정 이미지(`work/s0_scene_raw.png`)를 첨부한다. 같은 강의실, 같은 수업, 같은 교수자로 맞춘다.
+- **9:16:** 0번 확정 이미지(`work/s0_scene_raw.png`)를 첨부한다. 3번 16:9를 첨부하면 교수자(왼쪽 끝)·칠판(오른쪽) 배치를 그대로 따라 해서, 휴대폰에서 교수자 얼굴이 잘렸다(1·2차, `work/s3_scene_mobile_try1.png`, `try2.png`). 0번을 첨부한 3차도 배치는 비슷했지만, 천장이 줄고 칠판이 위로 올라가 구도가 가장 나아서 확정했다. 휴대폰 화면 맞춤은 CSS `object-position`으로 한다(PROGRESS.md 참고).
+
+**0~2번에서 배운 점을 반영한 것:**
+- 전자칠판을 "켜져 있지만 아무것도 없는 흰 면"으로 구체적으로 적었다.
+- 전자칠판에 슬라이드와 자막을 HTML로 얹어야 하므로, 칠판이 카메라를 거의 정면으로 향하고 머리나 교수자에 가리지 않게 했다. 정면에 가까울수록 HTML을 원근 변형 없이 얹기 쉽다.
+- 교수자는 나이·옷차림을 다시 적지 않고 "참고 이미지와 같은 교수자"로 적었다. 따로 적으면 다른 사람이 나올 수 있다.
+- 앞줄 레이어(학생 어깨)와 겹치지 않도록, 아래 20%에는 카메라 앞 빈 책상만 두게 했다.
+- 장면 제목을 넣을 자리로 왼쪽 위(천장과 목재 벽)를 비워 두게 했다.
 
 **나중에 얹을 것:**
 - Gemini 레이어: 앞줄 학생들의 어깨와 노트북 (뒤에서 본 모습)
-- HTML: 전자칠판 화면 속 강의 슬라이드, 실시간 번역 자막 (中文 / 日本語 / English)
+- HTML: 전자칠판 화면 속 강의 슬라이드, 실시간 번역 자막 (中文 / 日本語 / English), 장면 제목
 
 ### 16:9
 ```
-Use the attached reference image as the exact same modern lecture auditorium, during the same class, photographed closer to the stage from a student's seat in the lower tiers, so the professor and the display appear larger than in the reference. A Korean professor in his 40s wearing a navy blazer stands at the lectern on the stage, speaking into the slim gooseneck microphone and gesturing toward the huge interactive digital display behind him, which is blank and softly glowing. Students, the same mix of Korean and international students as in the reference, are seen from behind with open laptops on the desk counters.
+Use the attached reference image as the exact same modern lecture auditorium during the same class, with the same professor and the same mix of Korean and international students. Photograph it closer to the stage, from a student's seat in the lower-middle tiers, so the professor and the display appear much larger than in the reference.
 
-Composition: keep the display clearly visible and unobstructed, and keep the lower part of the display and the space just below it clear, because lecture slides and live subtitles will be overlaid there. Keep the bottom 20% of the frame plain, because a row of student shoulders will be added there later.
+The professor stands at the lectern on the stage, speaking into the slim gooseneck microphone and gesturing toward the huge wall-mounted interactive display beside him. The display faces the camera almost straight on and fills a large part of the upper-middle frame. It is switched on but completely empty: one plain, evenly glowing white surface with no slide, chart, diagram, or writing of any kind. A few rows of students are seen from behind in the middle of the frame, with open laptops whose screens are blank and softly glowing.
+
+Composition: keep the whole display clearly visible and unobstructed by heads or by the professor, because lecture slides and live subtitles will be overlaid on it. Keep the upper-left corner of the frame, the ceiling and light-wood slat wall, calm and uncluttered for a short heading. Keep the bottom 20% of the frame simple and free of people, showing only the empty light-wood desk counter in front of the camera, because a row of student shoulders will be added there later.
 
 Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display and laptop screens are blank and softly glowing.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display and all laptop screens are blank and softly glowing.
 ```
 
 ### 9:16
 ```
-Use the attached reference image as the exact same modern lecture auditorium, now full of students during a daytime class, in a vertical frame. A Korean professor in his 40s wearing a navy blazer stands at the lectern, speaking into the slim gooseneck microphone, in front of the huge blank, softly glowing interactive digital display in the upper half. Students, the same mix of Korean and international students as in the reference, are seen from behind with laptops in the lower third.
+Use the attached reference image as the exact same modern lecture auditorium during the same class, with the same professor and the same mix of Korean and international students. Photograph it as a vertical 9:16 frame from a student's seat in the lower-middle tiers, close to the stage.
 
-Composition: keep a calm, clear band across the middle of the frame for subtitles.
+Center the composition on the huge wall-mounted interactive display, which faces the camera straight on, spans about 60% of the frame width, and is centered horizontally, slightly above the middle of the frame. The professor stands at the lectern directly beside the left edge of the display, close to it but not in front of it, speaking into the slim gooseneck microphone and gesturing toward it. Leave a margin of light-wood slat wall at least 12% of the frame width on both the left and right sides, so the professor stands well inside the frame. The display is switched on but completely empty: one plain, evenly glowing white surface with no slide, chart, diagram, or writing of any kind. Students seen from behind sit with open laptops in the lower part of the frame.
 
-Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; all screens are blank and softly glowing.
+Composition: keep the whole display clearly visible and unobstructed, because lecture slides and live subtitles will be overlaid on it. The ceiling takes up only the upper 20% of the frame; keep it calm and uncluttered for a short heading. Keep the bottom 15% simple and free of people, showing only the empty light-wood desk counter in front of the camera, because a row of student shoulders will be added there later.
+
+Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the interactive display and all laptop screens are blank and softly glowing.
 ```
 
 ---
 
 ## 4. IN — 유학생의 손: 다국어 질문
 
+**준비:**
+- **16:9:** 0번 확정 이미지(`work/s0_scene_raw.png`)를 첨부한다. 같은 강의실, 같은 수업, 같은 학생으로 맞춘다.
+- **9:16:** 4번 16:9 결과(`work/s4_scene_raw.png`)를 첨부한다. 주인공을 아래로 내리고 위쪽을 비우는 변환은 1·2번에서 16:9를 첨부해도 잘 됐다. 3번이 실패한 건 좌우 배치를 바꿔야 해서였다.
+
+**장면 간 차별화:** 0번(넓게, 강의실 전체) → 3번(중간, 교수자와 칠판) → 4번(가까이, 학생의 손과 휴대폰). 1차 결과(`work/s4_scene_try1.png`)는 "같은 강의실·같은 학생"이라고만 쓴 탓에 0번의 구도를 그대로 따라 해서 3번과 거의 같았다. 그래서 참고 이미지에서는 재질·빛·학생 외모만 가져오고, 카메라 각도와 무대·칠판·교수자는 따라 하지 않게 했다.
+
+**0~3번에서 배운 점을 반영한 것:**
+- 처음 프롬프트에 빠져 있던 같은 강의실 참고 문장을 넣었다.
+- 질문하는 학생을 0번의 "땋은 머리에 금색 링 귀걸이를 한 학생"으로 정해, 0·3번과 같은 수업으로 이어지게 했다. 다른 학생으로 바꿔도 된다.
+- 휴대폰 화면을 "켜져 있지만 아무것도 없는 면"으로 구체적으로 적었다.
+- 질문 카드를 띄울 오른쪽(모바일은 위쪽)에는 사람도 물건도 두지 않게 했다.
+
 **나중에 얹을 것:**
-- Gemini 레이어: 책상 위 노트, 휴대폰을 든 손 (근접 촬영)
+- Gemini 레이어: 클로즈업 장면이라 "휴대폰을 든 손" 레이어는 장면과 겹친다. 흐릿한 노트북 모서리나 앞사람 어깨처럼 단순한 앞쪽 물체로 바꾸는 방안을 레이어 단계에서 정한다.
 - HTML: 中文·日本語·English 질문 카드와 한국어 번역
 
 ### 16:9
 ```
-A candid photograph inside the same bright, modern American lecture auditorium during class, with light-wood desk counters, navy seats, and light-wood acoustic slat walls. A diverse group of international university students sits in the left half of the frame, attentive, with laptops and notebooks, and one student is typing a question on a smartphone. Shallow depth of field.
+Use the attached reference image only for the look of the lecture hall (light-wood desk counters, navy seats, light-wood slat walls, soft daylight) and for the appearance of the student with long braids and gold hoop earrings. Do not reproduce its camera angle or composition, and do not show the stage, the display, or the professor.
 
-Composition: keep the right half of the frame a soft, out-of-focus open area of light-wood slat wall and daylight, because floating question cards will be placed there. Keep the bottom-right corner plain, because a close-up hand holding a phone will be added there later.
+A tight, intimate close-up photograph taken at desk level from the side, during class. In the left half of the frame, the student with long braids and gold hoop earrings sits at a light-wood desk counter, seen in profile and slightly from behind, typing a question on a smartphone held low over an open notebook, with a calm, focused expression. The phone and the student's hands are clearly visible and in sharp focus. The phone is switched on, but its screen is completely empty: one plain, evenly glowing pale surface with no app, keyboard, icon, or writing of any kind. Very shallow depth of field: the background is a soft, out-of-focus blur of light-wood slat wall and daylight, with only a faint hint of other students far behind.
+
+Composition: keep the right half of the frame a soft, out-of-focus open area of light-wood slat wall and daylight, with no people or objects, because floating question cards will be placed there. Keep the bottom-right corner a simple, empty desk surface, because a foreground element will be added there later.
 
 Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the phone screen is blank and softly glowing.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the phone and all laptop screens are blank and softly glowing.
 ```
 
 ### 9:16
 ```
-A vertical candid photograph inside the same bright, modern American lecture auditorium during class. A diverse group of international university students sits at light-wood desk counters in the lower half of the frame, and one student is typing a question on a smartphone. Shallow depth of field.
+Use the attached image as the exact same moment, with the same student, phone, notebook, and soft daylight, now as a vertical 9:16 close-up photograph.
 
-Composition: keep the upper half a soft, out-of-focus light-wood slat wall and daylight for floating question cards.
+The student with long braids and gold hoop earrings sits at the light-wood desk counter in the lower half of the frame, seen in profile and slightly from behind, typing a question on the smartphone held low over the open notebook. The phone and the student's hands are clearly visible and in sharp focus. The phone is switched on, but its screen is completely empty: one plain, evenly glowing pale surface with no app, keyboard, icon, or writing of any kind. Very shallow depth of field: the background is a soft, out-of-focus blur of light-wood slat wall and daylight.
 
-Style: Contemporary 35mm documentary photograph with soft natural light, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the phone screen is blank and softly glowing.
+Composition: keep the upper half of the frame a soft, out-of-focus open area of light-wood slat wall and daylight, with no people or objects, because floating question cards will be placed there. Keep the bottom 15% a simple, empty desk surface, because a foreground element will be added there later.
+
+Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the phone and all laptop screens are blank and softly glowing.
 ```
 
 ---
 
 ## 5. POST · 마무리 — 해 질 녘 연구실: 학습 데이터
 
-**준비:** 0번과 3번 이미지를 참고 이미지로 함께 첨부한다.
+**준비:**
+- **16:9:** 이미지 2장을 이 순서로 첨부한다. ① 1번 확정 이미지(`work/s1_scene_raw.png`): 같은 연구실 ② 3번 확정 이미지(`work/s3_scene_raw.png`): 같은 교수자
+- **9:16:** 5번 16:9 결과(`work/s5_scene_raw.png`)를 첨부한다.
+
+**바꾼 점:**
+- 1번과 **같은 연구실**로 했다. 1번은 밤에 빈 연구실에서 강의를 준비하고, 5번은 해 질 녘 같은 자리에서 교수자가 결과를 확인한다. 처음과 끝이 같은 장소로 이어진다. 모델이 첨부 이미지의 구도를 따라 하는 경향이 강하므로, 1번 구도(왼쪽 빈 벽, 가운데 의자, 오른쪽 책상과 창문)가 그대로 나올 가능성이 크다.
+- 교수자는 나이·옷차림을 다시 적지 않고 두 번째 첨부 이미지와 같은 사람으로만 적었다.
+- 모니터를 "켜져 있지만 아무것도 없는 면"으로 적고, 교수자 어깨 너머로 화면이 보이게 했다.
+- 1번의 창문이 오른쪽에 있으므로 블라인드 레이어는 오른쪽 끝으로 옮겼다. 블라인드 줄무늬 빛이 글자를 넣을 왼쪽 벽에 지지 않게 했다.
+- 마지막 장면이라 글자와 베타 신청 버튼이 들어갈 자리로 왼쪽 3분의 1을 비웠다.
 
 **나중에 얹을 것:**
-- Gemini 레이어: 책상 위 태블릿, 블라인드
+- Gemini 레이어: 책상 위 태블릿(오른쪽 아래), 블라인드(오른쪽 끝)
 - HTML: 대시보드(수강생·질문 수·진도율·제출률·질문 유형·학생별 현황)와 베타 신청 버튼
 
 ### 16:9
 ```
-Match the photographic style of the first reference image. The professor is the same person as in the second reference image.
-A photograph of a university professor's office at golden-hour dusk. A large monitor with a blank, softly glowing screen sits on a light wood desk in the right half of the frame. The professor, a Korean man in his 40s in a navy blazer, is seen from behind and slightly to the side, relaxed, reviewing the screen. Warm sunset light comes through window blinds and casts soft stripes.
+The first attached image shows the professor's office: use it as the exact same office, with the same desk, desk lamp, bookshelf, chair, plant, and window. The professor is the same person as in the second attached image.
 
-Composition: keep the upper-left area a calm, warm wall for text. Keep the bottom-left corner plain, and keep the left edge simple because window blinds will be added there later.
+Full-frame edge-to-edge 16:9 photograph of this office at golden-hour dusk, at the end of the day. The professor sits in the desk chair, seen from behind and slightly to the side, relaxed, looking at a large monitor that now stands on the light ash-wood desk next to the laptop. The monitor faces the professor and is clearly visible to the camera over the professor's shoulder. It is switched on but completely empty: one plain, evenly glowing pale surface with no chart, window, icon, or writing of any kind. Warm, low sunset light comes through window blinds and falls in soft stripes across the desk and the professor.
+
+Composition: keep the left third of the frame the same calm, plain wall, evenly lit in warm light with no stripes, shelves, or decorations, because text and a button will be placed there. Keep the bottom-right corner of the desk empty and the very right edge simple, because a tablet and window blinds will be added there later.
 
 Style: Contemporary 35mm documentary photograph with soft golden natural light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the monitor screen is blank and softly glowing.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; book spines have no titles, and the monitor and laptop screens are blank and softly glowing.
 ```
 
 ### 9:16
 ```
-Match the photographic style of the first reference image. The professor is the same person as in the second reference image.
-A vertical photograph of a university professor's office at golden-hour dusk. A large monitor with a blank, softly glowing screen sits on a light wood desk in the lower half of the frame, and the professor, a Korean man in his 40s in a navy blazer, is seen from behind. Warm sunset light comes through window blinds.
+Use the attached image as the exact same office, professor, and moment at golden-hour dusk, now in a vertical 9:16 frame.
 
-Composition: keep the upper 40% of the frame a calm, warm wall for text.
+The professor sits at the light ash-wood desk in the lower half of the frame, seen from behind and slightly to the side, looking at the large monitor, which is clearly visible over the professor's shoulder. The monitor is switched on but completely empty: one plain, evenly glowing pale surface with no chart, window, icon, or writing of any kind. Warm, low sunset light falls in soft stripes across the desk and the professor.
 
-Style: Contemporary 35mm documentary photograph with soft golden natural light, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
-Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the monitor screen is blank and softly glowing.
+Composition: keep the upper 40% of the frame a calm, plain wall, evenly lit in warm light with no stripes, shelves, or decorations, because text and a button will be placed there. Keep the bottom 15% a simple, empty desk surface, because a tablet will be added there later.
+
+Style: Contemporary 35mm documentary photograph with soft golden natural light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; book spines have no titles, and the monitor and laptop screens are blank and softly glowing.
 ```
 
 ---
