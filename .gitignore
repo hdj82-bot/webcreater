@@ -1,2 +1,4 @@
 .env
-work/
+work/*
+!work/s?_scene_raw.png
+!work/s?_scene_mobile_raw.png
