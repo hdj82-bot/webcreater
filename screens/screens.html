@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Screen Overlays</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+JP:wght@500;700&display=swap">
+<style>
+  /* Preview harness: the scene plate at native 4K with each screen projected onto its measured quad. */
+  html, body { margin: 0; background: #0e1116; }
+  .stage { position: relative; width: 3840px; height: 2160px; overflow: hidden; }
+  .stage > img.plate { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; mix-blend-mode: multiply; overflow: hidden; }
+  /* Screens partly covered by hands: clip to the occlusion mask, blend on the wrapper instead. */
+  .mask-wrap { position: absolute; inset: 0; mix-blend-mode: multiply; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .mask-wrap > .screen { mix-blend-mode: normal; }
+
+  :root {
+    --ink: #14213d; --navy: #1b2a4a; --blue: #2f6fb5; --blue-soft: #dce8f6;
+    --gray: #5b6576; --rule: #d9dee7; --paper: #fbfcfe; --amber: #c9822b; --red: #b8473b; --green: #2f8a5b;
+    font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  }
+  [lang="zh"] { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+  [lang="ja"] { font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; }
+
+  /* ---------- Lecture slides (shared) ---------- */
+  .slide { position: absolute; inset: 0; background: var(--paper); color: var(--ink); box-sizing: border-box; }
+  .slide .meta { display: flex; justify-content: space-between; color: var(--gray); font-weight: 500; }
+  .slide h1 { margin: 0; color: var(--navy); font-weight: 800; letter-spacing: -0.02em; }
+  .slide .rule { height: 6px; width: 120px; background: var(--blue); border-radius: 3px; }
+  .chart text { font-family: "Pretendard", "Malgun Gothic", sans-serif; fill: var(--gray); }
+
+  /* s0: title slide on the wide display */
+  .title-slide { padding: 120px 140px; display: flex; flex-direction: column; }
+  .title-slide .course { font-size: 52px; font-weight: 700; color: var(--blue); }
+  .title-slide .course span { color: var(--gray); font-weight: 500; margin-left: 24px; }
+  .title-slide .week { margin-top: 90px; font-size: 64px; font-weight: 700; color: var(--gray); }
+  .title-slide h1 { margin-top: 18px; font-size: 190px; line-height: 1.05; }
+  .title-slide .sub { margin-top: 40px; font-size: 72px; font-weight: 600; color: var(--ink); }
+  .title-slide .foot { margin-top: auto; font-size: 40px; color: var(--gray); }
+  .title-slide svg { position: absolute; right: 110px; top: 220px; width: 820px; height: 560px; }
+
+  /* s3: content slide + live captions on the wide display */
+  .content-slide { padding: 56px 90px 0; }
+  .content-slide .meta { font-size: 30px; }
+  .content-slide h1 { margin-top: 18px; font-size: 76px; }
+  .content-slide .lead { margin: 14px 0 0; font-size: 32px; color: var(--gray); }
+  .content-slide .body { display: grid; grid-template-columns: 1.18fr 1fr; gap: 70px; margin-top: 26px; }
+  .content-slide .chart { width: 100%; height: 400px; }
+  .content-slide ul { list-style: none; margin: 22px 0 0; padding: 0; font-size: 38px; line-height: 1.45; }
+  .content-slide li { padding: 14px 0 14px 34px; border-bottom: 2px solid var(--rule); position: relative; }
+  .content-slide li::before { content: ""; position: absolute; left: 0; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); }
+  .content-slide li b { color: var(--blue); }
+  .content-slide .source { position: absolute; right: 90px; top: 640px; margin: 0; font-size: 22px; color: var(--gray); }
+
+  .captions { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: rgba(16, 26, 46, 0.93); color: #f3f5f9; padding: 26px 90px; box-sizing: border-box; }
+  .captions .head { display: flex; gap: 22px; align-items: center; font-size: 24px; color: #a9b6cc; }
+  .captions .head .live { color: #f3f5f9; font-weight: 700; padding: 4px 14px; border: 2px solid #e05a4c; border-radius: 6px; }
+  .captions .ko { margin: 14px 0 0; font-size: 44px; font-weight: 700; }
+  .captions .ko .caret { display: inline-block; width: 4px; height: 40px; background: #f3f5f9; margin-left: 6px; vertical-align: -6px; }
+  .captions .tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 18px; }
+  .captions .tr p { margin: 0; font-size: 31px; line-height: 1.35; color: #dfe6f1; }
+  .captions .tag { display: block; font-family: "Pretendard", sans-serif; font-size: 22px; font-weight: 700; color: #8fb6e8; margin-bottom: 4px; }
+
+  /* ---------- s1: lecture builder on the professor's laptop ---------- */
+  .app { position: absolute; inset: 0; background: #f2f4f8; color: var(--ink); display: grid; grid-template-rows: 64px 1fr; }
+  .app .bar { display: flex; align-items: center; gap: 26px; padding: 0 28px; background: #ffffff; border-bottom: 2px solid var(--rule); font-size: 22px; }
+  .app .brand { font-weight: 800; letter-spacing: 0.08em; color: var(--navy); }
+  .app .file { color: var(--gray); }
+  .steps { display: flex; gap: 10px; margin-left: auto; }
+  .steps span { padding: 8px 16px; border-radius: 20px; background: #e9edf4; color: var(--gray); font-weight: 600; }
+  .steps .done { background: var(--blue-soft); color: var(--blue); }
+  .steps .now { background: var(--navy); color: #f3f5f9; }
+  .builder { display: grid; grid-template-columns: 210px 1fr 420px; gap: 0; min-height: 0; }
+  .thumbs { padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; border-right: 2px solid var(--rule); background: #eef1f6; }
+  .thumb { height: 96px; border-radius: 6px; background: var(--paper); border: 2px solid var(--rule); padding: 10px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: var(--navy); }
+  .thumb i { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: #d5dcea; }
+  .thumb i + i { width: 70%; }
+  .thumb.sel { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+  .canvas { padding: 34px; display: flex; flex-direction: column; gap: 20px; }
+  .canvas .frame { position: relative; aspect-ratio: 16 / 9; background: var(--paper); box-shadow: 0 6px 20px rgba(20, 33, 61, 0.12); }
+  .canvas .notes { flex: 1; background: #ffffff; border: 2px solid var(--rule); border-radius: 8px; padding: 16px 20px; font-size: 19px; color: var(--gray); line-height: 1.5; }
+  .canvas .notes b { color: var(--ink); }
+  .script { background: #ffffff; border-left: 2px solid var(--rule); padding: 26px 26px; display: flex; flex-direction: column; gap: 16px; }
+  .script h3 { margin: 0; font-size: 26px; color: var(--navy); }
+  .script .hint { font-size: 17px; color: var(--gray); }
+  .script p { margin: 0; font-size: 21px; line-height: 1.62; color: var(--ink); }
+  .script .mark { background: #fff1d6; }
+  .script .btn { margin-top: auto; padding: 16px; text-align: center; border-radius: 10px; background: var(--navy); color: #f3f5f9; font-size: 22px; font-weight: 700; }
+
+  /* mini slide used inside the builder frame */
+  .mini { position: absolute; inset: 0; padding: 4.5% 5.5%; box-sizing: border-box; }
+  .mini .m-meta { font-size: 13px; color: var(--gray); }
+  .mini h2 { margin: 6px 0 0; font-size: 34px; color: var(--navy); font-weight: 800; letter-spacing: -0.02em; }
+  .mini .m-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; margin-top: 14px; }
+  .mini svg { width: 100%; height: 230px; }
+  .mini ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 18px; line-height: 1.5; }
+  .mini li { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  .mini li b { color: var(--blue); }
+
+  /* ---------- s2: pre-class lecture video on the tablet ---------- */
+  .player { position: absolute; inset: 0; background: #11161f; color: #eef2f8; display: grid; grid-template-rows: 92px 1fr 128px; }
+  .player .top { display: flex; align-items: center; gap: 22px; padding: 0 40px; font-size: 30px; font-weight: 600; }
+  .player .top .back { font-size: 44px; color: #9fb0c8; }
+  .player .top .prog { margin-left: auto; font-size: 24px; color: #9fb0c8; }
+  .video { position: relative; margin: 0 40px; background: var(--paper); border-radius: 10px; overflow: hidden; }
+  .video .v-slide { position: absolute; inset: 0; padding: 40px 54px; color: var(--ink); }
+  .video .v-slide .m-meta { font-size: 22px; color: var(--gray); }
+  .video .v-slide h2 { margin: 8px 0 0; font-size: 50px; color: var(--navy); font-weight: 800; letter-spacing: -0.02em; }
+  .video .v-slide svg { margin-top: 18px; width: 72%; height: 430px; }
+  .video .v-slide .fig { font-size: 20px; color: var(--gray); }
+  .video .pip { position: absolute; right: 26px; top: 120px; width: 300px; height: 300px; border-radius: 14px; overflow: hidden; border: 4px solid #ffffff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+  .video .pip img { width: 100%; height: 100%; object-fit: cover; }
+  .video .pip span { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 6px; background: rgba(16, 26, 46, 0.8); font-size: 18px; color: #eef2f8; }
+  .video .sub { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: 86%; padding: 10px 22px; border-radius: 8px; background: rgba(16, 26, 46, 0.86); color: #f3f5f9; font-size: 30px; font-weight: 600; text-align: center; }
+  .controls { display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 26px; align-items: center; padding: 0 44px; font-size: 24px; color: #c9d3e3; }
+  .controls .pause { width: 34px; height: 38px; border-left: 11px solid #eef2f8; border-right: 11px solid #eef2f8; box-sizing: border-box; }
+  .controls .track { position: relative; height: 8px; border-radius: 4px; background: #3a4658; }
+  .controls .track b { position: absolute; left: 0; top: 0; bottom: 0; width: 63%; border-radius: 4px; background: #5b9be0; }
+  .controls .track b::after { content: ""; position: absolute; right: -11px; top: -7px; width: 22px; height: 22px; border-radius: 50%; background: #eef2f8; }
+  .controls .chip { padding: 6px 14px; border: 2px solid #5f6d82; border-radius: 8px; }
+
+  /* ---------- s4: question composer on the phone ---------- */
+  .phone { position: absolute; inset: 0; background: #f4f6fa; color: var(--ink); font-size: 15px; }
+  .phone .status { display: flex; justify-content: space-between; padding: 12px 22px 4px; font-weight: 700; font-size: 13px; }
+  .phone .status i { display: inline-block; width: 20px; height: 9px; border: 2px solid var(--ink); border-radius: 3px; vertical-align: -1px; }
+  .phone .hdr { padding: 6px 16px 10px; border-bottom: 1px solid var(--rule); background: #ffffff; }
+  .phone .hdr b { display: block; font-size: 19px; }
+  .phone .hdr small { color: var(--gray); font-size: 12px; }
+  .phone .hdr .tr-on { float: right; margin-top: -30px; padding: 4px 9px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font-size: 11px; font-weight: 700; }
+  .phone .feed { padding: 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .phone .card { background: #ffffff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(20, 33, 61, 0.08); }
+  .phone .card .who { font-size: 11px; color: var(--gray); }
+  .phone .card p { margin: 5px 0 0; font-size: 15px; line-height: 1.4; font-weight: 600; }
+  .phone .card .note { margin-top: 5px; font-size: 11px; color: var(--blue); font-weight: 600; }
+  .phone .card .votes { float: right; font-size: 11px; color: var(--gray); }
+  .phone .compose { margin: 4px 10px 0; background: #ffffff; border: 2px solid var(--blue); border-radius: 14px; padding: 10px 12px; }
+  .phone .compose p { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
+  .phone .compose .caret { display: inline-block; width: 2px; height: 17px; background: var(--blue); vertical-align: -3px; }
+  .phone .compose .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 10px; color: var(--blue); font-weight: 600; }
+  .phone .compose .send { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); }
+  .phone .keys { position: absolute; left: 0; right: 0; bottom: 0; height: 290px; background: #d4d9e2; padding: 10px 4px 40px; box-sizing: border-box; display: grid; grid-template-rows: repeat(4, 1fr); gap: 9px; }
+  .phone .keys div { display: flex; gap: 5px; justify-content: center; }
+  .phone .keys span { flex: 0 0 24px; border-radius: 5px; background: #ffffff; box-shadow: 0 1px 0 #a5adbb; }
+  .phone .keys .wide { flex: 0 0 140px; }
+
+  /* ---------- s5: course dashboard on the monitor ---------- */
+  .dash { position: absolute; inset: 0; background: #f2f4f8; color: var(--ink); padding: 34px 40px; box-sizing: border-box; display: grid; grid-template-rows: auto auto 1fr; gap: 24px; }
+  .dash .d-head { display: flex; align-items: baseline; gap: 20px; }
+  .dash .d-head b { font-size: 40px; font-weight: 800; color: var(--navy); }
+  .dash .d-head span { font-size: 22px; color: var(--gray); }
+  .dash .d-head .when { margin-left: auto; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .kpi { background: #ffffff; border-radius: 14px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(20, 33, 61, 0.08); }
+  .kpi small { display: block; font-size: 22px; color: var(--gray); }
+  .kpi strong { display: block; margin-top: 6px; font-size: 56px; font-weight: 800; color: var(--navy); }
+  .kpi strong em { font-style: normal; font-size: 28px; color: var(--gray); margin-left: 4px; }
+  .kpi .delta { font-size: 19px; color: var(--green); font-weight: 600; }
+  .panels { display: grid; grid-template-columns: 1fr 1.35fr; gap: 20px; min-height: 0; }
+  .panel { background: #ffffff; border-radius: 14px; padding: 22px 26px; box-shadow: 0 1px 4px rgba(20, 33, 61, 0.08); }
+  .panel h4 { margin: 0 0 14px; font-size: 24px; color: var(--navy); }
+  .bars div { display: grid; grid-template-columns: 150px 1fr 54px; gap: 14px; align-items: center; font-size: 21px; margin-bottom: 14px; }
+  .bars i { display: block; height: 18px; border-radius: 9px; background: var(--blue); }
+  .bars b { text-align: right; color: var(--gray); font-weight: 600; }
+  .panel .trend { width: 100%; height: 190px; margin-top: 6px; }
+  table.students { width: 100%; border-collapse: collapse; font-size: 21px; }
+  table.students th { text-align: left; font-size: 18px; color: var(--gray); font-weight: 600; padding: 0 8px 10px; border-bottom: 2px solid var(--rule); }
+  table.students td { padding: 12px 8px; border-bottom: 1px solid var(--rule); }
+  table.students .bar { display: inline-block; width: 120px; height: 10px; border-radius: 5px; background: #e3e8f0; vertical-align: middle; margin-right: 10px; overflow: hidden; }
+  table.students .bar i { display: block; height: 100%; background: var(--blue); }
+  table.students .low i { background: var(--amber); }
+  .tag-ok, .tag-warn, .tag-tr { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 17px; font-weight: 700; }
+  .tag-ok { background: #e2f2e9; color: var(--green); }
+  .tag-warn { background: #fbecd6; color: #9a5d12; }
+  .tag-tr { background: var(--blue-soft); color: var(--blue); margin-left: 8px; }
+
+  /* s5 laptop: incoming questions, translated into Korean */
+  .inbox { position: absolute; inset: 0; background: #ffffff; color: var(--ink); padding: 34px 40px; box-sizing: border-box; }
+  .inbox h3 { margin: 0; font-size: 38px; color: var(--navy); }
+  .inbox .sub { font-size: 22px; color: var(--gray); margin-top: 6px; }
+  .inbox .q { margin-top: 22px; padding: 20px 24px; border-radius: 14px; background: #f2f4f8; }
+  .inbox .q p { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.4; }
+  .inbox .q small { display: block; margin-top: 8px; font-size: 20px; color: var(--gray); }
+  .inbox .q.new { background: #eaf2fc; box-shadow: inset 6px 0 0 var(--blue); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><img class="plate" id="plate" alt=""></div>
+
+<!-- Forgetting curve chart (Ebbinghaus 1885 savings data), reused by several screens -->
+<template id="curve-chart">
+  <svg viewBox="0 0 1100 520" class="chart" preserveAspectRatio="none">
+    <g stroke="#d9dee7" stroke-width="2">
+      <line x1="110" y1="40" x2="1080" y2="40"/><line x1="110" y1="150" x2="1080" y2="150"/>
+      <line x1="110" y1="260" x2="1080" y2="260"/><line x1="110" y1="370" x2="1080" y2="370"/>
+    </g>
+    <line x1="110" y1="480" x2="1080" y2="480" stroke="#5b6576" stroke-width="3"/>
+    <line x1="110" y1="40" x2="110" y2="480" stroke="#5b6576" stroke-width="3"/>
+    <g font-size="26" text-anchor="end"><text x="96" y="49">100</text><text x="96" y="159">75</text><text x="96" y="269">50</text><text x="96" y="379">25</text><text x="96" y="489">0</text></g>
+    <g font-size="25" text-anchor="middle">
+      <text x="130" y="516">직후</text><text x="265" y="516">20분</text><text x="400" y="516">1시간</text><text x="535" y="516">8.8시간</text>
+      <text x="670" y="516">1일</text><text x="805" y="516">2일</text><text x="940" y="516">6일</text><text x="1060" y="516">31일</text>
+    </g>
+    <text x="24" y="265" font-size="25" transform="rotate(-90 24 265)" text-anchor="middle">절약률 (%)</text>
+    <polyline fill="none" stroke="#2f6fb5" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"
+      points="130,40 265,224 400,286 535,322 670,332 805,358 940,368 1060,387"/>
+    <g fill="#2f6fb5"><circle cx="130" cy="40" r="10"/><circle cx="265" cy="224" r="10"/><circle cx="400" cy="286" r="10"/><circle cx="535" cy="322" r="10"/><circle cx="670" cy="332" r="10"/><circle cx="805" cy="358" r="10"/><circle cx="940" cy="368" r="10"/><circle cx="1060" cy="387" r="10"/></g>
+    <g font-size="28" font-weight="700" fill="#14213d"><text x="282" y="210">58%</text><text x="686" y="318">34%</text><text x="1006" y="430">21%</text></g>
+  </svg>
+</template>
+
+<!-- Spacing effect concept figure (schematic, not data) -->
+<template id="spacing-chart">
+  <svg viewBox="0 0 1100 520" preserveAspectRatio="none">
+    <line x1="80" y1="470" x2="1080" y2="470" stroke="#5b6576" stroke-width="3"/>
+    <line x1="80" y1="30" x2="80" y2="470" stroke="#5b6576" stroke-width="3"/>
+    <text x="30" y="250" font-size="24" fill="#5b6576" transform="rotate(-90 30 250)" text-anchor="middle">기억 유지</text>
+    <text x="1070" y="506" font-size="24" fill="#5b6576" text-anchor="end">시간</text>
+    <path d="M90 40 C 150 210, 200 300, 1060 400" fill="none" stroke="#b9c3d3" stroke-width="5" stroke-dasharray="14 10"/>
+    <path d="M90 40 C 130 160, 170 210, 230 230 L 230 40 C 300 150, 360 190, 460 200 L 460 40 C 560 120, 650 150, 760 160 L 760 40 C 880 90, 980 110, 1060 116"
+      fill="none" stroke="#2f6fb5" stroke-width="7" stroke-linejoin="round"/>
+    <g fill="#c9822b"><circle cx="230" cy="40" r="11"/><circle cx="460" cy="40" r="11"/><circle cx="760" cy="40" r="11"/></g>
+    <g font-size="24" fill="#9a5d12" font-weight="700" text-anchor="middle"><text x="230" y="24">복습</text><text x="460" y="24">복습</text><text x="760" y="24">복습</text></g>
+    <text x="1060" y="390" font-size="24" fill="#8a94a6" text-anchor="end">복습하지 않을 때</text>
+  </svg>
+</template>
+
+<template id="s0-display" data-size="2200x1000" data-blur="1.6">
+  <div class="slide title-slide">
+    <div class="course">심리학개론<span>Introduction to Psychology</span></div>
+    <div class="week">6주차</div>
+    <h1>기억은 왜<br>사라질까</h1>
+    <div class="sub">망각 곡선과 간격 반복</div>
+    <div class="foot">2026학년도 2학기</div>
+    <svg viewBox="0 0 820 560"><path d="M20 40 C 120 330, 260 420, 800 470" fill="none" stroke="#dce8f6" stroke-width="22" stroke-linecap="round"/>
+      <path d="M20 40 C 110 280, 200 330, 330 345 L 330 60 C 430 240, 520 280, 800 300" fill="none" stroke="#2f6fb5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/></svg>
+  </div>
+</template>
+
+<template id="s3-display" data-size="2200x1000" data-blur="0.7">
+  <div class="slide content-slide">
+    <div class="meta"><span>심리학개론 · 6주차 기억과 망각</span><span>12 / 28</span></div>
+    <h1>에빙하우스 망각 곡선</h1>
+    <p class="lead">무의미 철자를 외운 뒤, 다시 외울 때 아낄 수 있는 노력(절약률)이 시간에 따라 얼마나 남는가</p>
+    <div class="body">
+      <div data-use="curve-chart"></div>
+      <ul>
+        <li><b>20분</b> 만에 절약률이 58%로 떨어진다</li>
+        <li><b>하루</b>가 지나면 약 34%만 남는다</li>
+        <li>감소는 처음에 가파르고 점점 완만해진다</li>
+      </ul>
+    </div>
+    <p class="source">자료: Ebbinghaus, H. (1885). Über das Gedächtnis.</p>
+  </div>
+  <div class="captions">
+    <div class="head"><span class="live">실시간 자막</span><span>한국어 → 中文 · 日本語 · English</span></div>
+    <p class="ko">보시면, 학습하고 20분만 지나도 절약률이 58%까지 떨어집니다.<span class="caret"></span></p>
+    <div class="tr">
+      <p lang="zh"><span class="tag">中文</span>可以看到，学习后仅过20分钟，节省率就降到了58%。</p>
+      <p lang="ja"><span class="tag">日本語</span>ご覧のとおり、学習からわずか20分で節約率は58%まで下がります。</p>
+      <p lang="en"><span class="tag">English</span>As you can see, just 20 minutes after learning, savings drop to 58%.</p>
+    </div>
+  </div>
+</template>
+
+<template id="s1-laptop" data-size="1600x1000" data-blur="0.9">
+  <div class="app">
+    <div class="bar"><span class="brand">CLASSAUTO</span><span class="file">6주차_기억과망각.pptx</span>
+      <div class="steps"><span class="done">슬라이드 업로드</span><span class="now">AI 스크립트</span><span>음성</span><span>아바타 영상</span></div></div>
+    <div class="builder">
+      <div class="thumbs">
+        <div class="thumb">기억의 세 단계<i></i><i></i></div>
+        <div class="thumb">감각 · 단기 · 장기 기억<i></i><i></i></div>
+        <div class="thumb sel">에빙하우스 망각 곡선<i></i><i></i></div>
+        <div class="thumb">간격 반복<i></i><i></i></div>
+        <div class="thumb">인출 연습<i></i><i></i></div>
+        <div class="thumb">오늘의 정리<i></i><i></i></div>
+      </div>
+      <div class="canvas">
+        <div class="frame"><div class="mini">
+          <div class="m-meta">심리학개론 · 6주차 기억과 망각</div>
+          <h2>에빙하우스 망각 곡선</h2>
+          <div class="m-body"><div data-use="curve-chart"></div>
+            <ul><li><b>20분</b> 만에 58%로 하락</li><li><b>하루</b> 뒤 약 34%</li><li>점점 완만해지는 감소</li></ul></div>
+        </div></div>
+        <div class="notes"><b>슬라이드 노트</b> · 20분, 하루, 한 달 시점의 수치를 먼저 짚고, 다음 슬라이드의 간격 반복으로 넘어간다.</div>
+      </div>
+      <div class="script">
+        <h3>AI 스크립트</h3>
+        <div class="hint">슬라이드 12 · 예상 길이 1분 10초</div>
+        <p>이 그래프는 에빙하우스가 1885년에 발표한 망각 곡선입니다. <span class="mark">학습하고 20분만 지나도 절약률이 58%로 떨어지고,</span> 하루가 지나면 약 34%만 남습니다.</p>
+        <p>감소는 처음에 가장 가파르고 시간이 지날수록 완만해집니다. 이제 이 감소를 늦추는 방법인 간격 반복을 살펴보겠습니다.</p>
+        <div class="btn">음성 만들기</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="s2-tablet" data-size="1600x1200" data-blur="0.8">
+  <div class="player">
+    <div class="top"><span class="back">‹</span>6주차 예습 · 간격 반복의 효과<span class="prog">진도 63%</span></div>
+    <div class="video">
+      <div class="v-slide">
+        <div class="m-meta">심리학개론 · 6주차 기억과 망각</div>
+        <h2>간격을 두고 복습하면 곡선이 완만해진다</h2>
+        <div data-use="spacing-chart"></div>
+        <div class="fig">그림: 간격 반복의 개념도</div>
+      </div>
+      <div class="pip"><img src="assets/avatar.jpg" alt=""><span>AI 강의</span></div>
+      <div class="sub">복습 간격을 조금씩 늘려 가면, 같은 시간을 들여도 더 오래 기억할 수 있습니다.</div>
+    </div>
+    <div class="controls"><span class="pause"></span><span class="track"><b></b></span><span>11:24 / 18:05</span><span class="chip">자막</span><span class="chip">1.25x</span></div>
+  </div>
+</template>
+
+<template id="s4-phone" data-size="300x745" data-blur="0.5">
+  <div class="phone">
+    <div class="status"><span>10:42</span><span><i></i></span></div>
+    <div class="hdr"><b>Ask a question</b><small>심리학개론 · Week 6</small><span class="tr-on">Translate: on</span></div>
+    <div class="feed">
+      <div class="card"><span class="votes">▲ 12</span><div class="who">Classmate</div>
+        <p>Does the forgetting curve look the same for everyone?</p><div class="note">Translated from Korean</div></div>
+    </div>
+    <div class="compose"><p>If I review the night before the exam, does that still count as spaced review?<span class="caret"></span></p>
+      <div class="row"><span>Sent to your professor in Korean</span><span class="send"></span></div></div>
+    <div class="keys">
+      <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div><span></span><span></span><span class="wide"></span><span></span><span></span></div>
+    </div>
+  </div>
+</template>
+
+<template id="s5-monitor" data-size="1920x1080" data-blur="0.9">
+  <div class="dash">
+    <div class="d-head"><b>심리학개론 · 6주차 학습 현황</b><span>수업 후 리포트</span><span class="when">10월 14일 (수) 18:40 기준</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>수강생</small><strong>128<em>명</em></strong><span class="delta">유학생 31명</span></div>
+      <div class="kpi"><small>예습 진도율</small><strong>87<em>%</em></strong><span class="delta">지난주보다 1%p 상승</span></div>
+      <div class="kpi"><small>형성평가 제출률</small><strong>92<em>%</em></strong><span class="delta">118명 제출</span></div>
+      <div class="kpi"><small>이번 주 질문</small><strong>46<em>건</em></strong><span class="delta">번역 질문 19건</span></div>
+    </div>
+    <div class="panels">
+      <div class="panel"><h4>질문 유형</h4>
+        <div class="bars">
+          <div><span>개념 이해</span><i style="width:100%"></i><b>19</b></div>
+          <div><span>예시 요청</span><i style="width:58%"></i><b>11</b></div>
+          <div><span>시험 · 과제</span><i style="width:47%"></i><b>9</b></div>
+          <div><span>기타</span><i style="width:37%"></i><b>7</b></div>
+        </div>
+        <h4 style="margin-top:22px">주차별 평균 진도율</h4>
+        <svg class="trend" viewBox="0 0 600 190" preserveAspectRatio="none">
+          <line x1="0" y1="170" x2="600" y2="170" stroke="#d9dee7" stroke-width="2"/>
+          <polyline points="20,118 130,100 240,82 350,88 460,70 570,64" fill="none" stroke="#2f6fb5" stroke-width="5"/>
+          <g fill="#2f6fb5"><circle cx="20" cy="118" r="7"/><circle cx="130" cy="100" r="7"/><circle cx="240" cy="82" r="7"/><circle cx="350" cy="88" r="7"/><circle cx="460" cy="70" r="7"/><circle cx="570" cy="64" r="7"/></g>
+          <g font-size="18" fill="#5b6576" text-anchor="middle"><text x="20" y="150">78</text><text x="130" y="132">81</text><text x="240" y="114">84</text><text x="350" y="120">83</text><text x="460" y="102">86</text><text x="570" y="96">87</text></g>
+        </svg>
+      </div>
+      <div class="panel"><h4>학생별 현황</h4>
+        <table class="students">
+          <tr><th>이름</th><th>예습 진도</th><th>형성평가</th><th>질문</th><th>상태</th></tr>
+          <tr><td>김서연</td><td><span class="bar"><i style="width:96%"></i></span>96%</td><td>9 / 10</td><td>3</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>Li Wei<span class="tag-tr">中文</span></td><td><span class="bar"><i style="width:91%"></i></span>91%</td><td>8 / 10</td><td>5</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>Amara Okafor<span class="tag-tr">EN</span></td><td><span class="bar"><i style="width:88%"></i></span>88%</td><td>9 / 10</td><td>4</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>박지훈</td><td><span class="bar low"><i style="width:42%"></i></span>42%</td><td>4 / 10</td><td>0</td><td><span class="tag-warn">관심 필요</span></td></tr>
+          <tr><td>Tanaka Yui<span class="tag-tr">日本語</span></td><td><span class="bar"><i style="width:79%"></i></span>79%</td><td>7 / 10</td><td>2</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>정하은</td><td><span class="bar low"><i style="width:35%"></i></span>35%</td><td>3 / 10</td><td>1</td><td><span class="tag-warn">관심 필요</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="s5-laptop" data-size="1600x1000" data-blur="1.1">
+  <div class="inbox">
+    <h3>학생 질문 46건</h3>
+    <div class="sub">모든 질문을 한국어로 번역해 모았습니다</div>
+    <div class="q new"><p>시험 전날 복습해도 간격 반복에 해당하나요?</p><small>English 원문 · Amara Okafor · 방금</small></div>
+    <div class="q"><p>망각 곡선은 사람마다 똑같나요?</p><small>한국어 · 공감 12</small></div>
+    <div class="q"><p>절약률은 정확히 어떻게 계산하나요?</p><small>中文 원문 · Li Wei</small></div>
+    <div class="q"><p>단어 암기 앱의 복습 알림도 같은 원리인가요?</p><small>日本語 원문 · Tanaka Yui</small></div>
+  </div>
+</template>
+
+<script src="quads.js"></script>
+<script>
+  // Map a w x h element onto the quad TL, TR, BR, BL (scene pixels) with a projective matrix3d.
+  function quadMatrix(w, h, q) {
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+    const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    let a, b, c, d, e, f, g, k;
+    if (dx3 === 0 && dy3 === 0) {
+      a = x1 - x0; b = x2 - x1; c = x0; d = y1 - y0; e = y2 - y1; f = y0; g = 0; k = 0;
+    } else {
+      const det = dx1 * dy2 - dx2 * dy1;
+      g = (dx3 * dy2 - dx2 * dy3) / det;
+      k = (dx1 * dy3 - dx3 * dy1) / det;
+      a = x1 - x0 + g * x1; b = x3 - x0 + k * x3; c = x0;
+      d = y1 - y0 + g * y1; e = y3 - y0 + k * y3; f = y0;
+    }
+    return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${k / h},0,0,1,0,${c},${f},0,1)`;
+  }
+
+  const SCENES = {
+    s0: ['s0-display'], s1: ['s1-laptop'], s2: ['s2-tablet'], s3: ['s3-display'], s4: ['s4-phone'], s5: ['s5-monitor', 's5-laptop'],
+  };
+  // ?scene=s3 is the 16:9 desktop plate, ?scene=s3m the 9:16 mobile plate (screen ids get an @m suffix).
+  const param = new URLSearchParams(location.search).get('scene') || 's3';
+  const mobile = param.endsWith('m');
+  const scene = mobile ? param.slice(0, -1) : param;
+  const stage = document.getElementById('stage');
+  stage.style.width = mobile ? '2160px' : '3840px';
+  stage.style.height = mobile ? '3840px' : '2160px';
+  document.getElementById('plate').src = `../work/${scene}_scene${mobile ? '_mobile' : ''}_raw.png`;
+  for (const baseId of SCENES[scene]) {
+    const id = mobile ? `${baseId}@m` : baseId;
+    const tpl = document.getElementById(baseId);
+    const [w, h] = window.SCREEN_SIZES[id] || tpl.dataset.size.split('x').map(Number);
+    const el = document.createElement('div');
+    el.className = 'screen';
+    el.style.width = `${w}px`;
+    el.style.height = `${h}px`;
+    el.style.filter = `blur(${tpl.dataset.blur}px)`;
+    el.style.transform = quadMatrix(w, h, window.SCREEN_QUADS[id]);
+    el.appendChild(tpl.content.cloneNode(true));
+    for (const slot of el.querySelectorAll('[data-use]')) {
+      slot.replaceWith(document.getElementById(slot.dataset.use).content.cloneNode(true));
+    }
+    if (window.SCREEN_MASKS.includes(id)) {
+      const wrap = document.createElement('div');
+      wrap.className = 'mask-wrap';
+      wrap.style.webkitMaskImage = wrap.style.maskImage = `url("masks/${encodeURIComponent(id)}.png")`;
+      wrap.appendChild(el);
+      stage.appendChild(wrap);
+    } else {
+      stage.appendChild(el);
+    }
+  }
+  Promise.all([document.fonts.ready, ...[...document.images].map((img) => img.decode().catch(() => {}))])
+    .then(() => requestAnimationFrame(() => requestAnimationFrame(() => { document.body.id = 'ready'; })));
+</script>
+</body>
+</html>

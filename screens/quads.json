@@ -1,0 +1,340 @@
+{
+  "s0-display": {
+    "file": "work/s0_scene_raw.png",
+    "seedLum": 243,
+    "area": 385098,
+    "quad": [
+      [
+        2755,
+        1057
+      ],
+      [
+        3619,
+        1012
+      ],
+      [
+        3620,
+        1518
+      ],
+      [
+        2755,
+        1439
+      ]
+    ],
+    "mask": true
+  },
+  "s1-laptop": {
+    "file": "work/s1_scene_raw.png",
+    "seedLum": 234,
+    "area": 376687,
+    "quad": [
+      [
+        2842,
+        979
+      ],
+      [
+        3583,
+        1004
+      ],
+      [
+        3510,
+        1535
+      ],
+      [
+        2771,
+        1450
+      ]
+    ]
+  },
+  "s2-tablet": {
+    "file": "work/s2_scene_raw.png",
+    "seedLum": 219,
+    "area": 202885,
+    "quad": [
+      [
+        1726,
+        1311
+      ],
+      [
+        2183,
+        1273
+      ],
+      [
+        2337,
+        1673
+      ],
+      [
+        1874,
+        1732
+      ]
+    ]
+  },
+  "s3-display": {
+    "file": "work/s3_scene_raw.png",
+    "seedLum": 241,
+    "area": 1924679,
+    "quad": [
+      [
+        1423,
+        341
+      ],
+      [
+        3479,
+        300
+      ],
+      [
+        3478,
+        1264
+      ],
+      [
+        1423,
+        1247
+      ]
+    ],
+    "mask": true
+  },
+  "s4-phone": {
+    "file": "work/s4_scene_raw.png",
+    "seedLum": 209,
+    "area": 60072,
+    "quad": [
+      [
+        1816,
+        1367
+      ],
+      [
+        2012,
+        1387
+      ],
+      [
+        1725,
+        1784
+      ],
+      [
+        1515,
+        1754
+      ]
+    ],
+    "note": "edges line-fitted on visible pixels; bottom corners extended under the hands to cover screen visible between the fingers (perspective makes the near end longer)",
+    "mask": true
+  },
+  "s5-monitor": {
+    "file": "work/s5_scene_raw.png",
+    "seedLum": 225,
+    "area": 589066,
+    "quad": [
+      [
+        2612,
+        728
+      ],
+      [
+        3620,
+        718
+      ],
+      [
+        3597,
+        1344
+      ],
+      [
+        2593,
+        1263
+      ]
+    ]
+  },
+  "s5-laptop": {
+    "file": "work/s5_scene_raw.png",
+    "seedLum": 229,
+    "area": 111839,
+    "quad": [
+      [
+        2157,
+        1070
+      ],
+      [
+        2528,
+        1078
+      ],
+      [
+        2486,
+        1381
+      ],
+      [
+        2107,
+        1350
+      ]
+    ]
+  },
+  "s0-display@m": {
+    "file": "work/s0_scene_mobile_raw.png",
+    "seedLum": 239,
+    "area": 379800,
+    "quad": [
+      [
+        1076,
+        1922
+      ],
+      [
+        1935,
+        1923
+      ],
+      [
+        1935,
+        2378
+      ],
+      [
+        1076,
+        2350
+      ]
+    ],
+    "mask": true,
+    "size": [
+      2200,
+      1128
+    ]
+  },
+  "s1-laptop@m": {
+    "file": "work/s1_scene_mobile_raw.png",
+    "seedLum": 230,
+    "area": 421900,
+    "quad": [
+      [
+        1164,
+        2419
+      ],
+      [
+        1948,
+        2438
+      ],
+      [
+        1880,
+        2999
+      ],
+      [
+        1093,
+        2917
+      ]
+    ]
+  },
+  "s2-tablet@m": {
+    "file": "work/s2_scene_mobile_raw.png",
+    "seedLum": 216,
+    "area": 165586,
+    "quad": [
+      [
+        325,
+        2871
+      ],
+      [
+        737,
+        2837
+      ],
+      [
+        882,
+        3197
+      ],
+      [
+        467,
+        3253
+      ]
+    ]
+  },
+  "s3-display@m": {
+    "file": "work/s3_scene_mobile_raw.png",
+    "seedLum": 242,
+    "area": 1156362,
+    "quad": [
+      [
+        464,
+        1233
+      ],
+      [
+        1925,
+        1233
+      ],
+      [
+        1924,
+        2028
+      ],
+      [
+        464,
+        2026
+      ]
+    ],
+    "mask": true,
+    "size": [
+      2200,
+      1196
+    ]
+  },
+  "s4-phone@m": {
+    "file": "work/s4_scene_mobile_raw.png",
+    "seedLum": 208,
+    "area": 58516,
+    "quad": [
+      [
+        1476,
+        2553
+      ],
+      [
+        1678,
+        2566
+      ],
+      [
+        1394,
+        2983
+      ],
+      [
+        1180,
+        2962
+      ]
+    ],
+    "note": "edges line-fitted on visible pixels; bottom corners extended under the hands",
+    "mask": true
+  },
+  "s5-monitor@m": {
+    "file": "work/s5_scene_mobile_raw.png",
+    "seedLum": 222,
+    "area": 433727,
+    "quad": [
+      [
+        1202,
+        2251
+      ],
+      [
+        2045,
+        2238
+      ],
+      [
+        2024,
+        2778
+      ],
+      [
+        1175,
+        2719
+      ]
+    ]
+  },
+  "s5-laptop@m": {
+    "file": "work/s5_scene_mobile_raw.png",
+    "seedLum": 228,
+    "area": 63611,
+    "quad": [
+      [
+        844,
+        2559
+      ],
+      [
+        1135,
+        2565
+      ],
+      [
+        1103,
+        2784
+      ],
+      [
+        808,
+        2762
+      ]
+    ]
+  }
+}
