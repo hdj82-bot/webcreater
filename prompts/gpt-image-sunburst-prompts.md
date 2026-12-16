@@ -333,3 +333,127 @@ PNG로 받아 프로젝트의 `work/` 폴더에 아래 이름으로 넣는다.
 | 3 | `work/s3_scene_raw.png` | `work/s3_scene_mobile_raw.png` |
 | 4 | `work/s4_scene_raw.png` | `work/s4_scene_mobile_raw.png` |
 | 5 | `work/s5_scene_raw.png` | `work/s5_scene_mobile_raw.png` |
+
+---
+
+# 2차 장면 구성 (2026-12-17)
+
+1차 구성(위 1~5번)은 쓰지 않는다. 표지(0번)만 그대로 두고, 흐름을 **수업 중 → 수업 후 → 수업 전(다음 주) → 순환**으로 바꿨다. 시간대도 낮 → 해 질 녘 → 밤 → 다음 수업 날 아침으로 흘러 순환이 사진에서도 느껴지게 했다.
+
+화면(전자칠판, 모니터, 노트북)에서 HTML 애니메이션이 핵심이므로 세 가지를 공통으로 요구한다.
+- 화면이 카메라를 거의 정면으로 보고 크게 잡힌다.
+- 화면 테두리 네 모서리가 모두 사진 안에 들어온다.
+- 사람이나 물건이 화면을 가리지 않는다.
+
+첨부 이미지는 1차 사진에서 장소와 사람을 가져오되, "카메라를 훨씬 가까이"로 구도를 바꾸게 했다.
+
+| 장면 | 파일 (16:9 / 9:16) | 16:9에 첨부 | 페이지 애니메이션 |
+|---|---|---|---|
+| 수업 중 | `work/in_scene_raw.png` / `in_scene_mobile_raw.png` | `work/s3_scene_raw.png` | 칠판 슬라이드, 하단 영어 자막 흐름, 오른쪽에 모국어 질문이 아래에서 위로 |
+| 수업 후 | `work/post_scene_raw.png` / `post_scene_mobile_raw.png` | `work/s5_scene_raw.png` | 그 수업 데이터 대시보드, 수치·그래프가 차오름 |
+| 수업 전 | `work/pre_scene_raw.png` / `pre_scene_mobile_raw.png` | `work/s1_scene_raw.png` | 다음 주 PPT 업로드 → 스크립트 → 중간 퀴즈 생성 |
+| 순환 | `work/cycle_scene_raw.png` / `cycle_scene_mobile_raw.png` | `work/s0_scene_raw.png` | 세 과정이 원형으로 도는 순환 + 베타 신청 |
+
+9:16은 각 장면의 16:9 결과를 첨부해 만든다.
+
+## 수업 중 — 교수자와 전자칠판 클로즈업 (낮)
+
+### 16:9
+```
+Use the attached reference image as the exact same lecture auditorium during the same class, with the same professor and the same huge wall-mounted interactive display. Move the camera much closer: a close-up, eye-level photograph from the first row, so that only the professor and the display fill the frame.
+
+The professor stands in the left third of the frame, seen from the waist up, turned slightly toward the display while speaking, one hand raised naturally toward it. The display fills the right two thirds of the frame and faces the camera straight on. Its whole rectangular outline, including all four corners and the thin dark bezel, is visible and does not touch the edges of the frame. The display is switched on but completely empty: one plain, evenly glowing white surface with no slide, chart, diagram, or writing of any kind. Behind them is the light-wood slat wall. No students, heads, or laptops in the foreground.
+
+Composition: keep the professor beside the display, not in front of it. Keep the area above the professor's head, in the upper-left corner, a calm light-wood slat wall for a short heading.
+
+Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the display is blank and softly glowing.
+```
+
+### 9:16
+```
+Use the attached image as the exact same moment, with the same professor and the same display, now as a vertical 9:16 close-up photograph.
+
+The huge display sits in the upper-middle part of the frame, almost the full frame width, facing the camera straight on, with its whole outline and bezel visible and not touching the frame edges. It is switched on but completely empty: one plain, evenly glowing white surface with no slide, chart, diagram, or writing of any kind. The professor stands below and to the left of the display, seen from the chest up, speaking and gesturing toward it without covering any part of it.
+
+Composition: keep a calm band of light-wood slat wall above the display for a short heading.
+
+Style: Contemporary 35mm documentary photograph with soft natural light, light ash wood, white and warm-gray surfaces, deep navy accents, clean neutral daylight, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the display is blank and softly glowing.
+```
+
+## 수업 후 — 어깨 너머로 본 모니터 (해 질 녘)
+
+### 16:9
+```
+Use the attached reference image as the exact same professor's office at golden-hour dusk, with the same professor, desk, and large monitor. Move the camera much closer: a close-up, over-the-shoulder photograph.
+
+The large monitor fills the center-right of the frame, about half of the frame width, and faces the camera almost straight on. Its whole screen outline, including all four corners and the bezel, is visible and does not touch the frame edges. It is switched on but completely empty: one plain, evenly glowing white surface with no chart, window, icon, or writing of any kind. In the lower-left corner, the back of the professor's head and one shoulder appear close to the lens, slightly out of focus, looking at the screen. Warm, low sunset light falls in soft stripes across the desk.
+
+Composition: keep the professor's head and shoulder clear of the monitor screen. Keep the left third of the frame above the professor's shoulder a calm, warm, plain wall with no stripes or decorations, for text.
+
+Style: Contemporary 35mm documentary photograph with soft golden natural light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the monitor screen is blank and softly glowing.
+```
+
+### 9:16
+```
+Use the attached image as the exact same office, professor, and moment at golden-hour dusk, now as a vertical 9:16 close-up photograph.
+
+The large monitor fills the middle of the frame, almost the full frame width, facing the camera almost straight on, with its whole screen outline visible and not touching the frame edges. It is switched on but completely empty: one plain, evenly glowing white surface with no chart, window, icon, or writing of any kind. The back of the professor's head and one shoulder appear in the lower-left corner, close to the lens and slightly out of focus, without covering the screen.
+
+Composition: keep the upper 25% of the frame a calm, warm, plain wall for text.
+
+Style: Contemporary 35mm documentary photograph with soft golden natural light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; the monitor screen is blank and softly glowing.
+```
+
+## 수업 전 — 다음 주 강의를 준비하는 노트북 (밤)
+
+### 16:9
+```
+Use the attached reference image as the exact same professor's office later that night, with the same desk, desk lamp, bookshelf, and window. Move the camera much closer: a close-up photograph of the open laptop on the desk.
+
+The laptop screen fills the center-right of the frame, about half of the frame width, and faces the camera almost straight on, with its whole screen outline and thin bezel visible and not touching the frame edges. The screen is switched on but completely empty: one plain, evenly glowing white surface with no slide, window, icon, or writing of any kind. The professor's hands, in navy blazer sleeves, rest on the keyboard below the screen, in sharp focus, without covering the screen. The warm desk lamp lights the desk, and the dark window and bookshelf fade into soft shadow.
+
+Composition: keep the left third of the frame a calm, dark, plain wall for text.
+
+Style: Contemporary 35mm documentary photograph with soft warm lamplight, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; book spines have no titles, and the laptop screen is blank and softly glowing.
+```
+
+### 9:16
+```
+Use the attached image as the exact same office and moment at night, now as a vertical 9:16 close-up photograph.
+
+The open laptop sits in the middle of the frame, its screen almost the full frame width, facing the camera almost straight on, with its whole screen outline visible and not touching the frame edges. The screen is switched on but completely empty: one plain, evenly glowing white surface with no slide, window, icon, or writing of any kind. The professor's hands in navy sleeves rest on the keyboard below the screen without covering it.
+
+Composition: keep the upper 25% of the frame a calm, dark, plain wall for text.
+
+Style: Contemporary 35mm documentary photograph with soft warm lamplight, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain. Natural skin texture, candid unposed moment, no glossy stock-photo look.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image; book spines have no titles, and the laptop screen is blank and softly glowing.
+```
+
+## 순환 — 다음 수업을 기다리는 아침 강의실
+
+### 16:9
+```
+Use the attached reference image as the exact same modern lecture auditorium, now empty and still in soft early-morning light before the next week's class begins. Photograph it from the top of the center aisle, looking straight down the aisle toward the stage, in a symmetrical, calm composition.
+
+All seats are empty and the desks are clear. The curved light-wood desk tiers sweep around both sides of the frame. The huge display on the stage is switched off and shows only a plain dark gray surface. Pale morning daylight comes through the glass window wall and falls softly across the empty seats.
+
+Composition: keep a large calm area in the center and upper half of the frame, the white ceiling and the upper wall, with only a few thin light lines and no other details, because a large circular diagram will be placed there. Keep the bottom 15% a simple, empty desk counter in front of the camera.
+
+Style: Contemporary 35mm documentary photograph with soft early-morning light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image.
+```
+
+### 9:16
+```
+Use the attached image as the exact same empty auditorium in the same early-morning light, now as a vertical 9:16 photograph from the top of the center aisle, looking straight down toward the stage, symmetrical and calm.
+
+Composition: keep the upper half of the frame, the white ceiling and the upper wall, calm and nearly empty, because a large circular diagram will be placed there. Keep the bottom 15% simple: an empty desk counter or the aisle stairs.
+
+Style: Contemporary 35mm documentary photograph with soft early-morning light, light ash wood, white and warm-gray surfaces, deep navy accents, and subtle film grain.
+Do not include any text, letters, numbers, logos, signage, watermarks, or user-interface elements anywhere in the image.
+```

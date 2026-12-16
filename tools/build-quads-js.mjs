@@ -1,13 +1,13 @@
-// Merge measured quads (desktop + mobile) into screens/quads.json and emit screens/quads.js.
-// Per-screen extras: size = logical [w, h] override, mask = use screens/masks/<id>.png.
+// Emit assets/screens/quads.js from screens/quads.json (the measured screen corners).
+// Per-screen extras: size = logical [w, h] of the projected element, mask = clip to
+// assets/screens/masks/<id>.png where a hand or a head covers part of the screen.
 import fs from 'node:fs';
 const q = JSON.parse(fs.readFileSync('screens/quads.json', 'utf8'));
-if (fs.existsSync('work/previews/quads-mobile-raw.json')) {
-  Object.assign(q, JSON.parse(fs.readFileSync('work/previews/quads-mobile-raw.json', 'utf8')));
-}
 const EXTRA = {
-  's0-display': { mask: true }, 's3-display': { mask: true }, 's4-phone': { mask: true },
-  's0-display@m': { mask: true, size: [2200, 1128] }, 's3-display@m': { mask: true, size: [2200, 1196] }, 's4-phone@m': { mask: true },
+  's0-display': { mask: true }, 's0-display@m': { mask: true, size: [2200, 1128] },
+  'in-display': { mask: true, size: [2400, 1332] }, 'in-display@m': { size: [2400, 1428] },
+  'post-monitor': { mask: true, size: [1840, 1070] }, 'post-monitor@m': { mask: true, size: [1840, 1085] },
+  'pre-laptop': { size: [1600, 947] }, 'pre-laptop@m': { size: [1600, 898] },
 };
 for (const [id, extra] of Object.entries(EXTRA)) if (q[id]) Object.assign(q[id], extra);
 fs.writeFileSync('screens/quads.json', JSON.stringify(q, null, 2));

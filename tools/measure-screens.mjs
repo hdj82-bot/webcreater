@@ -8,7 +8,15 @@ const require = createRequire(os.homedir() + '/.claude/skills/nano-banana-parall
 const sharp = require('sharp');
 
 const MOBILE = process.argv.includes('--mobile');
-const SCREENS = MOBILE ? [
+const V2 = process.argv.includes('--v2');
+const SCREENS = V2 ? [
+  { id: 'in-display', file: 'work/in_scene_raw.png', seed: [2429, 1043] },
+  { id: 'post-monitor', file: 'work/post_scene_raw.png', seed: [2682, 968] },
+  { id: 'pre-laptop', file: 'work/pre_scene_raw.png', seed: [2682, 1043] },
+  { id: 'in-display@m', file: 'work/in_scene_mobile_raw.png', seed: [1080, 1620] },
+  { id: 'post-monitor@m', file: 'work/post_scene_mobile_raw.png', seed: [1180, 2220] },
+  { id: 'pre-laptop@m', file: 'work/pre_scene_mobile_raw.png', seed: [1080, 2130] },
+] : MOBILE ? [
   { id: 's0-display@m', file: 'work/s0_scene_mobile_raw.png', seed: [1192, 2131] },
   { id: 's1-laptop@m', file: 'work/s1_scene_mobile_raw.png', seed: [1535, 2667] },
   { id: 's2-tablet@m', file: 'work/s2_scene_mobile_raw.png', seed: [596, 3069] },
@@ -58,4 +66,4 @@ for (const s of SCREENS) {
   out[s.id] = { file: s.file, seedLum, area: n, quad: [tl, tr, br, bl] };
   console.log(s.id.padEnd(11), 'seedLum', seedLum, 'area', n, 'TL', tl, 'TR', tr, 'BR', br, 'BL', bl);
 }
-fs.writeFileSync(MOBILE ? 'work/previews/quads-mobile-raw.json' : 'work/previews/quads-raw.json', JSON.stringify(out, null, 2));
+fs.writeFileSync(V2 ? 'work/previews/quads-v2-raw.json' : MOBILE ? 'work/previews/quads-mobile-raw.json' : 'work/previews/quads-raw.json', JSON.stringify(out, null, 2));

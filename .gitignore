@@ -1,5 +1,7 @@
 .env
 work/*
-!work/s?_scene_raw.png
-!work/s?_scene_mobile_raw.png
+!work/*_scene_raw.png
+!work/*_scene_mobile_raw.png
 !work/s[1245]_clean_raw.png
+# 사용자가 준 화면 예시. 학교 이름·로고가 있어 공개 저장소에는 올리지 않는다.
+design/
