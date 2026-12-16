@@ -45,6 +45,6 @@ for (const [id, t] of Object.entries(TARGETS)) {
   const alpha = await sharp(mask, { raw: { width: W, height: H, channels: 1 } }).median(5).blur(1.2).toColourspace('b-w').raw().toBuffer();
   const rgba = Buffer.alloc(W * H * 4, 255);
   for (let i = 0; i < W * H; i++) rgba[i * 4 + 3] = alpha[i];
-  await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).png({ compressionLevel: 9 }).toFile(`screens/masks/${id}.png`);
+  await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).png({ compressionLevel: 9 }).toFile(`assets/screens/masks/${id}.png`);
   console.log(id, 'screen pixels', on, '->', `screens/masks/${id}.png`);
 }

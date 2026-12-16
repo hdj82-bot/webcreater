@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLASSAUTO</title>
+<meta name="description" content="슬라이드 한 벌로 완성하는 플립러닝. AI 강의 영상 제작, 예습, 실시간 번역 자막, 다국어 질문, 학습 데이터 대시보드를 한곳에서.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+JP:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div id="stage-loader" aria-hidden="true"><span>CLASSAUTO</span></div>
+
+<header class="corner" id="corner" inert>
+  <a class="wordmark" href="#top" data-jump="0">CLASSAUTO</a>
+  <button class="btn" type="button" data-open="beta">베타 신청</button>
+</header>
+
+<div class="phases-rail" id="phases" aria-hidden="true">
+  <span data-phase="pre">수업 전</span><span data-phase="in">수업 중</span><span data-phase="post">수업 후</span>
+</div>
+
+<main id="stage">
+  <section class="scene" data-scene="s0" aria-label="CLASSAUTO 소개">
+    <div class="frame desktop"></div><div class="frame portrait"></div>
+    <div class="copy cover veil-light" id="top">
+      <h1 class="cover-title" data-qa-label="cover title">CLASSAUTO</h1>
+      <p class="tagline">슬라이드 한 벌로 완성하는 플립러닝</p>
+      <ul class="glance">
+        <li><b>수업 전</b>AI 강의 영상과 예습</li>
+        <li><b>수업 중</b>실시간 번역 자막과 질문</li>
+        <li><b>수업 후</b>학습 데이터 대시보드</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="s1" aria-label="수업 전: 강의 만들기">
+    <div class="frame desktop"></div><div class="frame portrait"></div>
+    <div class="copy c1 on-dark">
+      <h2>슬라이드만 올리면 강의 영상이 됩니다</h2>
+      <p>PPT를 올리면 AI가 슬라이드마다 강의 스크립트를 씁니다. 다듬은 스크립트에 음성과 아바타를 입혀 예습 영상으로 완성합니다.</p>
+      <ul><li>슬라이드 업로드</li><li>AI 스크립트</li><li>음성 생성</li><li>아바타 영상</li></ul>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="s2" aria-label="수업 전: 예습">
+    <div class="frame desktop"></div><div class="frame portrait"></div>
+    <div class="copy c2 on-light">
+      <h2>예습은 학생마다 자기 속도로</h2>
+      <p>학생은 아바타 강의를 보며 예습하고, 중간에 나오는 형성평가 퀴즈로 이해했는지 확인합니다. 막히는 부분은 AI에게 바로 물어보면 됩니다.</p>
+      <ul><li>진도율</li><li>집중도 확인</li><li>형성평가 퀴즈</li><li>AI 답변</li></ul>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="s3" aria-label="수업 중: 실시간 번역">
+    <div class="frame desktop"></div><div class="frame portrait"></div>
+    <div class="copy c3 on-light veil-light">
+      <h2>강의가 그대로 세 언어 자막으로</h2>
+      <p>교수님 목소리를 실시간으로 받아 적어 중국어, 일본어, 영어로 옮기고 슬라이드 아래에 띄웁니다.<span class="m-hide"> 유학생도 같은 속도로 수업을 따라갑니다.</span></p>
+      <ul><li>실시간 음성 인식</li><li>中文, 日本語, English 자막</li><li class="m-hide">슬라이드와 함께 표시</li></ul>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="s4" aria-label="수업 중: 다국어 질문">
+    <div class="frame desktop"></div><div class="frame portrait"></div>
+    <div class="copy c4 on-light veil-light">
+      <h2>질문은 가장 편한 언어로</h2>
+      <p>학생이 자기 언어로 질문을 남기면 교수님 화면에는 한국어로 도착합니다.<span class="m-hide"> 공감이 많은 질문부터 보여 주니 수업 흐름을 끊지 않고 답할 수 있습니다.</span></p>
+      <ul><li>모국어로 질문</li><li>한국어 자동 번역</li><li>공감 순 정리</li></ul>
+    </div>
+    <div class="qcards" aria-label="번역된 질문 예시">
+      <div class="qcard"><span class="who">中文</span><p class="orig" lang="zh">节省率具体是怎么计算的？</p><p class="ko">절약률은 정확히 어떻게 계산하나요?</p></div>
+      <div class="qcard"><span class="who">English</span><p class="orig" lang="en">If I review the night before the exam, does that still count as spaced review?</p><p class="ko">시험 전날 복습해도 간격 반복에 해당하나요?</p></div>
+      <div class="qcard"><span class="who">日本語</span><p class="orig" lang="ja">単語アプリの復習通知も同じ原理ですか？</p><p class="ko">단어 암기 앱의 복습 알림도 같은 원리인가요?</p></div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="s5" aria-label="수업 후: 학습 데이터">
+    <div class="frame desktop"></div><div class="frame portrait"></div>
+    <div class="copy c5 on-dark veil-dark">
+      <h2>수업이 끝나면 다음 수업의 근거가 남습니다</h2>
+      <p>누가 예습을 마쳤는지, 어떤 개념에서 질문이 몰렸는지 한 화면에서 봅니다. 도움이 필요한 학생도 놓치지 않습니다.</p>
+    </div>
+    <div class="copy c5b on-dark veil-dark">
+      <ul><li>진도율과 제출률</li><li>질문 유형 분석</li><li>학생별 현황</li></ul>
+      <div class="cta-row">
+        <p>CLASSAUTO를 수업에 먼저 써 볼 교수님을 찾습니다.</p>
+        <button class="btn" type="button" data-open="beta">베타 신청하기</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="scroll-spacer" aria-hidden="true"></div>
+
+<dialog id="beta" aria-labelledby="beta-title">
+  <h3 id="beta-title">베타 신청</h3>
+  <p>CLASSAUTO를 수업에 먼저 써 볼 교수님을 찾습니다. 연락처를 남겨 주시면 안내를 보내 드립니다.</p>
+  <form id="beta-form" method="dialog">
+    <label>이름<input name="name" autocomplete="name" required></label>
+    <label>소속 학교<input name="school" autocomplete="organization" required></label>
+    <label>이메일<input name="email" type="email" autocomplete="email" required></label>
+    <label>담당 과목 (선택)<input name="course"></label>
+    <p class="note" id="beta-note" hidden></p>
+    <div class="row"><button class="btn ghost" type="button" data-close>닫기</button><button class="btn" type="submit">신청하기</button></div>
+  </form>
+</dialog>
+
+<!-- On-screen content: projected onto the measured screen quads by app.js. -->
+<!-- Forgetting curve chart (Ebbinghaus 1885 savings data), reused by several screens -->
+<template id="curve-chart">
+  <svg viewBox="0 0 1100 520" class="chart" preserveAspectRatio="none">
+    <g stroke="#d9dee7" stroke-width="2">
+      <line x1="110" y1="40" x2="1080" y2="40"/><line x1="110" y1="150" x2="1080" y2="150"/>
+      <line x1="110" y1="260" x2="1080" y2="260"/><line x1="110" y1="370" x2="1080" y2="370"/>
+    </g>
+    <line x1="110" y1="480" x2="1080" y2="480" stroke="#5b6576" stroke-width="3"/>
+    <line x1="110" y1="40" x2="110" y2="480" stroke="#5b6576" stroke-width="3"/>
+    <g font-size="26" text-anchor="end"><text x="96" y="49">100</text><text x="96" y="159">75</text><text x="96" y="269">50</text><text x="96" y="379">25</text><text x="96" y="489">0</text></g>
+    <g font-size="25" text-anchor="middle">
+      <text x="130" y="516">직후</text><text x="265" y="516">20분</text><text x="400" y="516">1시간</text><text x="535" y="516">8.8시간</text>
+      <text x="670" y="516">1일</text><text x="805" y="516">2일</text><text x="940" y="516">6일</text><text x="1060" y="516">31일</text>
+    </g>
+    <text x="24" y="265" font-size="25" transform="rotate(-90 24 265)" text-anchor="middle">절약률 (%)</text>
+    <polyline fill="none" stroke="#2f6fb5" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"
+      points="130,40 265,224 400,286 535,322 670,332 805,358 940,368 1060,387"/>
+    <g fill="#2f6fb5"><circle cx="130" cy="40" r="10"/><circle cx="265" cy="224" r="10"/><circle cx="400" cy="286" r="10"/><circle cx="535" cy="322" r="10"/><circle cx="670" cy="332" r="10"/><circle cx="805" cy="358" r="10"/><circle cx="940" cy="368" r="10"/><circle cx="1060" cy="387" r="10"/></g>
+    <g font-size="28" font-weight="700" fill="#14213d"><text x="282" y="210">58%</text><text x="686" y="318">34%</text><text x="1006" y="430">21%</text></g>
+  </svg>
+</template>
+
+<!-- Spacing effect concept figure (schematic, not data) -->
+<template id="spacing-chart">
+  <svg viewBox="0 0 1100 520" preserveAspectRatio="none">
+    <line x1="80" y1="470" x2="1080" y2="470" stroke="#5b6576" stroke-width="3"/>
+    <line x1="80" y1="30" x2="80" y2="470" stroke="#5b6576" stroke-width="3"/>
+    <text x="30" y="250" font-size="24" fill="#5b6576" transform="rotate(-90 30 250)" text-anchor="middle">기억 유지</text>
+    <text x="1070" y="506" font-size="24" fill="#5b6576" text-anchor="end">시간</text>
+    <path d="M90 40 C 150 210, 200 300, 1060 400" fill="none" stroke="#b9c3d3" stroke-width="5" stroke-dasharray="14 10"/>
+    <path d="M90 40 C 130 160, 170 210, 230 230 L 230 40 C 300 150, 360 190, 460 200 L 460 40 C 560 120, 650 150, 760 160 L 760 40 C 880 90, 980 110, 1060 116"
+      fill="none" stroke="#2f6fb5" stroke-width="7" stroke-linejoin="round"/>
+    <g fill="#c9822b"><circle cx="230" cy="40" r="11"/><circle cx="460" cy="40" r="11"/><circle cx="760" cy="40" r="11"/></g>
+    <g font-size="24" fill="#9a5d12" font-weight="700" text-anchor="middle"><text x="230" y="24">복습</text><text x="460" y="24">복습</text><text x="760" y="24">복습</text></g>
+    <text x="1060" y="390" font-size="24" fill="#8a94a6" text-anchor="end">복습하지 않을 때</text>
+  </svg>
+</template>
+
+<template id="s0-display" data-size="2200x1000" data-blur="1.6">
+  <div class="slide title-slide">
+    <div class="course">심리학개론<span>Introduction to Psychology</span></div>
+    <div class="week">6주차</div>
+    <h1>기억은 왜<br>사라질까</h1>
+    <div class="sub">망각 곡선과 간격 반복</div>
+    <div class="foot">2026학년도 2학기</div>
+    <svg viewBox="0 0 820 560"><path d="M20 40 C 120 330, 260 420, 800 470" fill="none" stroke="#dce8f6" stroke-width="22" stroke-linecap="round"/>
+      <path d="M20 40 C 110 280, 200 330, 330 345 L 330 60 C 430 240, 520 280, 800 300" fill="none" stroke="#2f6fb5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/></svg>
+  </div>
+</template>
+
+<template id="s3-display" data-size="2200x1000" data-blur="0.7">
+  <div class="slide content-slide">
+    <div class="meta"><span>심리학개론 · 6주차 기억과 망각</span><span>12 / 28</span></div>
+    <h1>에빙하우스 망각 곡선</h1>
+    <p class="lead">무의미 철자를 외운 뒤, 다시 외울 때 아낄 수 있는 노력(절약률)이 시간에 따라 얼마나 남는가</p>
+    <div class="body">
+      <div data-use="curve-chart"></div>
+      <ul>
+        <li><b>20분</b> 만에 절약률이 58%로 떨어진다</li>
+        <li><b>하루</b>가 지나면 약 34%만 남는다</li>
+        <li>감소는 처음에 가파르고 점점 완만해진다</li>
+      </ul>
+    </div>
+    <p class="source">자료: Ebbinghaus, H. (1885). Über das Gedächtnis.</p>
+  </div>
+  <div class="captions">
+    <div class="head"><span class="live">실시간 자막</span><span>한국어 → 中文 · 日本語 · English</span></div>
+    <p class="ko">보시면, 학습하고 20분만 지나도 절약률이 58%까지 떨어집니다.<span class="caret"></span></p>
+    <div class="tr">
+      <p lang="zh"><span class="tag">中文</span>可以看到，学习后仅过20分钟，节省率就降到了58%。</p>
+      <p lang="ja"><span class="tag">日本語</span>ご覧のとおり、学習からわずか20分で節約率は58%まで下がります。</p>
+      <p lang="en"><span class="tag">English</span>As you can see, just 20 minutes after learning, savings drop to 58%.</p>
+    </div>
+  </div>
+</template>
+
+<template id="s1-laptop" data-size="1600x1000" data-blur="0.9">
+  <div class="app">
+    <div class="bar"><span class="brand">CLASSAUTO</span><span class="file">6주차_기억과망각.pptx</span>
+      <div class="steps"><span class="done">슬라이드 업로드</span><span class="now">AI 스크립트</span><span>음성</span><span>아바타 영상</span></div></div>
+    <div class="builder">
+      <div class="thumbs">
+        <div class="thumb">기억의 세 단계<i></i><i></i></div>
+        <div class="thumb">감각 · 단기 · 장기 기억<i></i><i></i></div>
+        <div class="thumb sel">에빙하우스 망각 곡선<i></i><i></i></div>
+        <div class="thumb">간격 반복<i></i><i></i></div>
+        <div class="thumb">인출 연습<i></i><i></i></div>
+        <div class="thumb">오늘의 정리<i></i><i></i></div>
+      </div>
+      <div class="canvas">
+        <div class="frame"><div class="mini">
+          <div class="m-meta">심리학개론 · 6주차 기억과 망각</div>
+          <h2>에빙하우스 망각 곡선</h2>
+          <div class="m-body"><div data-use="curve-chart"></div>
+            <ul><li><b>20분</b> 만에 58%로 하락</li><li><b>하루</b> 뒤 약 34%</li><li>점점 완만해지는 감소</li></ul></div>
+        </div></div>
+        <div class="notes"><b>슬라이드 노트</b> · 20분, 하루, 한 달 시점의 수치를 먼저 짚고, 다음 슬라이드의 간격 반복으로 넘어간다.</div>
+      </div>
+      <div class="script">
+        <h3>AI 스크립트</h3>
+        <div class="hint">슬라이드 12 · 예상 길이 1분 10초</div>
+        <p>이 그래프는 에빙하우스가 1885년에 발표한 망각 곡선입니다. <span class="mark">학습하고 20분만 지나도 절약률이 58%로 떨어지고,</span> 하루가 지나면 약 34%만 남습니다.</p>
+        <p>감소는 처음에 가장 가파르고 시간이 지날수록 완만해집니다. 이제 이 감소를 늦추는 방법인 간격 반복을 살펴보겠습니다.</p>
+        <div class="btn">음성 만들기</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="s2-tablet" data-size="1600x1200" data-blur="0.8">
+  <div class="player">
+    <div class="top"><span class="back">‹</span>6주차 예습 · 간격 반복의 효과<span class="prog">진도 63%</span></div>
+    <div class="video">
+      <div class="v-slide">
+        <div class="m-meta">심리학개론 · 6주차 기억과 망각</div>
+        <h2>간격을 두고 복습하면 곡선이 완만해진다</h2>
+        <div data-use="spacing-chart"></div>
+        <div class="fig">그림: 간격 반복의 개념도</div>
+      </div>
+      <div class="pip"><img src="assets/screens/avatar.jpg" alt=""><span>AI 강의</span></div>
+      <div class="sub">복습 간격을 조금씩 늘려 가면, 같은 시간을 들여도 더 오래 기억할 수 있습니다.</div>
+    </div>
+    <div class="controls"><span class="pause"></span><span class="track"><b></b></span><span>11:24 / 18:05</span><span class="chip">자막</span><span class="chip">1.25x</span></div>
+  </div>
+</template>
+
+<template id="s4-phone" data-size="300x745" data-blur="0.5">
+  <div class="phone">
+    <div class="status"><span>10:42</span><span><i></i></span></div>
+    <div class="hdr"><b>Ask a question</b><small>심리학개론 · Week 6</small><span class="tr-on">Translate: on</span></div>
+    <div class="feed">
+      <div class="card"><span class="votes">▲ 12</span><div class="who">Classmate</div>
+        <p>Does the forgetting curve look the same for everyone?</p><div class="note">Translated from Korean</div></div>
+    </div>
+    <div class="compose"><p>If I review the night before the exam, does that still count as spaced review?<span class="caret"></span></p>
+      <div class="row"><span>Sent to your professor in Korean</span><span class="send"></span></div></div>
+    <div class="keys">
+      <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div><span></span><span></span><span class="wide"></span><span></span><span></span></div>
+    </div>
+  </div>
+</template>
+
+<template id="s5-monitor" data-size="1920x1080" data-blur="0.9">
+  <div class="dash">
+    <div class="d-head"><b>심리학개론 · 6주차 학습 현황</b><span>수업 후 리포트</span><span class="when">10월 14일 (수) 18:40 기준</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>수강생</small><strong>128<em>명</em></strong><span class="delta">유학생 31명</span></div>
+      <div class="kpi"><small>예습 진도율</small><strong>87<em>%</em></strong><span class="delta">지난주보다 1%p 상승</span></div>
+      <div class="kpi"><small>형성평가 제출률</small><strong>92<em>%</em></strong><span class="delta">118명 제출</span></div>
+      <div class="kpi"><small>이번 주 질문</small><strong>46<em>건</em></strong><span class="delta">번역 질문 19건</span></div>
+    </div>
+    <div class="panels">
+      <div class="panel"><h4>질문 유형</h4>
+        <div class="bars">
+          <div><span>개념 이해</span><i style="width:100%"></i><b>19</b></div>
+          <div><span>예시 요청</span><i style="width:58%"></i><b>11</b></div>
+          <div><span>시험 · 과제</span><i style="width:47%"></i><b>9</b></div>
+          <div><span>기타</span><i style="width:37%"></i><b>7</b></div>
+        </div>
+        <h4 style="margin-top:22px">주차별 평균 진도율</h4>
+        <svg class="trend" viewBox="0 0 600 190" preserveAspectRatio="none">
+          <line x1="0" y1="170" x2="600" y2="170" stroke="#d9dee7" stroke-width="2"/>
+          <polyline points="20,118 130,100 240,82 350,88 460,70 570,64" fill="none" stroke="#2f6fb5" stroke-width="5"/>
+          <g fill="#2f6fb5"><circle cx="20" cy="118" r="7"/><circle cx="130" cy="100" r="7"/><circle cx="240" cy="82" r="7"/><circle cx="350" cy="88" r="7"/><circle cx="460" cy="70" r="7"/><circle cx="570" cy="64" r="7"/></g>
+          <g font-size="18" fill="#5b6576" text-anchor="middle"><text x="20" y="150">78</text><text x="130" y="132">81</text><text x="240" y="114">84</text><text x="350" y="120">83</text><text x="460" y="102">86</text><text x="570" y="96">87</text></g>
+        </svg>
+      </div>
+      <div class="panel"><h4>학생별 현황</h4>
+        <table class="students">
+          <tr><th>이름</th><th>예습 진도</th><th>형성평가</th><th>질문</th><th>상태</th></tr>
+          <tr><td>김서연</td><td><span class="bar"><i style="width:96%"></i></span>96%</td><td>9 / 10</td><td>3</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>Li Wei<span class="tag-tr">中文</span></td><td><span class="bar"><i style="width:91%"></i></span>91%</td><td>8 / 10</td><td>5</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>Amara Okafor<span class="tag-tr">EN</span></td><td><span class="bar"><i style="width:88%"></i></span>88%</td><td>9 / 10</td><td>4</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>박지훈</td><td><span class="bar low"><i style="width:42%"></i></span>42%</td><td>4 / 10</td><td>0</td><td><span class="tag-warn">관심 필요</span></td></tr>
+          <tr><td>Tanaka Yui<span class="tag-tr">日本語</span></td><td><span class="bar"><i style="width:79%"></i></span>79%</td><td>7 / 10</td><td>2</td><td><span class="tag-ok">정상</span></td></tr>
+          <tr><td>정하은</td><td><span class="bar low"><i style="width:35%"></i></span>35%</td><td>3 / 10</td><td>1</td><td><span class="tag-warn">관심 필요</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="s5-laptop" data-size="1600x1000" data-blur="1.1">
+  <div class="inbox">
+    <h3>학생 질문 46건</h3>
+    <div class="sub">모든 질문을 한국어로 번역해 모았습니다</div>
+    <div class="q new"><p>시험 전날 복습해도 간격 반복에 해당하나요?</p><small>English 원문 · Amara Okafor · 방금</small></div>
+    <div class="q"><p>망각 곡선은 사람마다 똑같나요?</p><small>한국어 · 공감 12</small></div>
+    <div class="q"><p>절약률은 정확히 어떻게 계산하나요?</p><small>中文 원문 · Li Wei</small></div>
+    <div class="q"><p>단어 암기 앱의 복습 알림도 같은 원리인가요?</p><small>日本語 원문 · Tanaka Yui</small></div>
+  </div>
+</template>
+
+<script src="assets/screens/quads.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
